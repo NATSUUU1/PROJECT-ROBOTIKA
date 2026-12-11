@@ -11,7 +11,7 @@
         :root {
             --card-bg: rgba(255, 255, 255, 0.9);
             --card-border: rgba(45, 106, 79, 0.22);
-            --card-shadow: 0 16px 38px rgba(13, 40, 24, 0.16);
+            --card-shadow: 0 14px 34px rgba(13, 40, 24, 0.14);
             --text-dark: #143627;
             --text-muted: #3d6352;
             --leaf-deep: #1b4332;
@@ -27,7 +27,7 @@
             --danger-text: #b91c1c;
             --offline-bg: #e5e7eb;
             --offline-text: #4b5563;
-            --sidebar-width: 268px;
+            --sidebar-width: 265px;
         }
 
         * {
@@ -35,9 +35,9 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        html, body {
-            max-width: 100%;
+        html {
             overflow-x: hidden;
+            width: 100%;
         }
 
         body {
@@ -55,9 +55,11 @@
             color: var(--text-dark);
             margin: 0;
             padding: 0;
+            width: 100%;
             min-height: 100vh;
             min-height: 100dvh;
             position: relative;
+            overflow-x: hidden;
         }
 
         @keyframes forestSkyShift {
@@ -72,6 +74,8 @@
         .forest-backdrop {
             position: fixed;
             inset: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             z-index: 0;
             overflow: hidden;
@@ -81,8 +85,8 @@
             position: absolute;
             top: -150px;
             right: -100px;
-            width: 600px;
-            height: 600px;
+            width: 520px;
+            height: 520px;
             background: radial-gradient(circle, rgba(254, 243, 199, 0.65) 0%, rgba(167, 243, 208, 0.22) 45%, transparent 72%);
             animation: sunbeamPulse 11s ease-in-out infinite alternate;
         }
@@ -145,7 +149,7 @@
             left: 0;
             width: 100%;
             height: 68vh;
-            min-height: 400px;
+            min-height: 360px;
         }
 
         .forest-layer-far {
@@ -182,7 +186,7 @@
             position: absolute;
             top: -18px;
             left: -24px;
-            width: 310px;
+            width: 280px;
             opacity: 0.34;
             transform-origin: top left;
             animation: canopySway 8s ease-in-out infinite alternate;
@@ -192,7 +196,7 @@
             position: absolute;
             top: -15px;
             right: -20px;
-            width: 270px;
+            width: 240px;
             opacity: 0.28;
             transform-origin: top right;
             animation: canopySway 9.5s ease-in-out infinite alternate-reverse;
@@ -203,12 +207,19 @@
             100% { transform: rotate(2.5deg) scale(1.03); }
         }
 
-        .forest-particles span {
+        .forest-particles {
             position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .forest-particles span {
+            position: absolute;
             bottom: -20px;
             border-radius: 50%;
             pointer-events: none;
-            z-index: 0;
             animation: floatFirefly 15s linear infinite;
         }
 
@@ -241,7 +252,69 @@
         }
 
         /* =========================================================
-           STRUKTUR LAYOUT & SIDEBAR NAVIGASI (BEBAS KONFLIK Z-INDEX)
+           MOBILE STICKY TOPBAR (KHUSUS LAYAR HP / TABLET KECIL)
+           ========================================================= */
+        .mobile-topbar {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 58px;
+            padding: 0 14px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(45, 106, 79, 0.2);
+            box-shadow: 0 4px 18px rgba(13, 40, 24, 0.1);
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            z-index: 42;
+        }
+
+        .mobile-menu-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(45, 106, 79, 0.22);
+            background: rgba(236, 253, 245, 0.9);
+            color: var(--leaf-deep);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .mobile-menu-btn:active {
+            transform: scale(0.94);
+        }
+
+        .mobile-topbar-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--leaf-deep);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mobile-status-chip {
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(45, 106, 79, 0.12);
+            color: var(--leaf-main);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           STRUKTUR LAYOUT & SIDEBAR NAVIGASI
            ========================================================= */
         .app-layout {
             position: relative;
@@ -252,26 +325,27 @@
             width: 100%;
         }
 
-        /* Sidebar berada di root body (z-index: 100) di atas overlay (z-index: 90) */
         .sidebar {
             position: fixed;
             top: 0;
             left: 0;
             bottom: 0;
             width: var(--sidebar-width);
-            max-width: 84vw;
-            background: rgba(255, 255, 255, 0.96);
+            max-width: 82vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border-right: 1px solid rgba(45, 106, 79, 0.22);
-            box-shadow: 10px 0 34px rgba(13, 40, 24, 0.18);
-            padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
+            box-shadow: 8px 0 32px rgba(13, 40, 24, 0.14);
+            padding: 22px 16px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 18px;
-            overflow-y: auto;
-            z-index: 100;
+            z-index: 50;
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -280,7 +354,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 4px 6px 16px;
+            padding: 4px 6px 18px;
             border-bottom: 1px solid rgba(45, 106, 79, 0.14);
             margin-bottom: 16px;
         }
@@ -290,6 +364,21 @@
             align-items: center;
             gap: 11px;
             min-width: 0;
+        }
+
+        .sidebar-close-btn {
+            display: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(45, 106, 79, 0.2);
+            background: rgba(236, 253, 245, 0.9);
+            color: var(--leaf-deep);
+            font-size: 1.2rem;
+            line-height: 1;
+            place-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
         }
 
         .sidebar-logo {
@@ -320,22 +409,6 @@
             margin-top: 2px;
         }
 
-        .sidebar-close-btn {
-            display: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            border: 1px solid rgba(45, 106, 79, 0.22);
-            background: rgba(236, 253, 245, 0.9);
-            color: var(--leaf-deep);
-            font-size: 1.25rem;
-            font-weight: 700;
-            line-height: 1;
-            place-items: center;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
         .sidebar-menu-label {
             font-size: 0.68rem;
             font-weight: 800;
@@ -358,14 +431,14 @@
             width: 100%;
             display: flex;
             align-items: center;
-            gap: 11px;
-            padding: 12px 13px;
+            gap: 12px;
+            padding: 12px 14px;
             border-radius: 15px;
             border: 1px solid transparent;
             background: transparent;
             color: var(--text-dark);
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 700;
             text-align: left;
             cursor: pointer;
@@ -373,10 +446,16 @@
             transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .nav-btn:hover {
-            background: rgba(64, 145, 108, 0.12);
-            color: var(--leaf-deep);
-            transform: translateX(2px);
+        @media (hover: hover) {
+            .nav-btn:hover {
+                background: rgba(64, 145, 108, 0.12);
+                color: var(--leaf-deep);
+                transform: translateX(3px);
+            }
+        }
+
+        .nav-btn:active {
+            transform: scale(0.97);
         }
 
         .nav-btn.active {
@@ -409,11 +488,10 @@
         }
 
         .nav-btn-sub {
-            font-size: 0.69rem;
+            font-size: 0.7rem;
             font-weight: 500;
             opacity: 0.82;
-            margin-top: 2px;
-            line-height: 1.3;
+            margin-top: 1px;
         }
 
         .sidebar-footer {
@@ -422,7 +500,6 @@
             background: rgba(236, 253, 245, 0.9);
             border: 1px solid rgba(45, 106, 79, 0.18);
             font-size: 0.76rem;
-            flex-shrink: 0;
         }
 
         .sidebar-status-row {
@@ -447,35 +524,13 @@
             color: var(--leaf-deep);
         }
 
-        /* Tombol Hamburger Mobile (z-index: 80, berada di bawah sidebar z-index: 100) */
-        .mobile-menu-btn {
-            display: none;
-            position: fixed;
-            top: calc(12px + env(safe-area-inset-top, 0px));
-            left: 14px;
-            z-index: 80;
-            width: 42px;
-            height: 42px;
-            border-radius: 13px;
-            border: 1px solid rgba(45, 106, 79, 0.25);
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            color: var(--leaf-deep);
-            place-items: center;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(13, 40, 24, 0.16);
-        }
-
-        /* Overlay gelap di belakang sidebar (z-index: 90, di bawah sidebar z-index: 100) */
         .sidebar-overlay {
             display: none;
             position: fixed;
             inset: 0;
             background: rgba(16, 42, 30, 0.45);
             backdrop-filter: blur(3px);
-            -webkit-backdrop-filter: blur(3px);
-            z-index: 90;
+            z-index: 45;
         }
 
         .sidebar-overlay.open {
@@ -486,11 +541,12 @@
         .content-area {
             flex: 1;
             margin-left: var(--sidebar-width);
-            padding: 28px 22px calc(56px + env(safe-area-inset-bottom, 0px));
+            padding: 28px 22px 56px;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-width: 0;
+            width: 100%;
         }
 
         .main-wrapper {
@@ -499,13 +555,14 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            min-width: 0;
         }
 
-        /* Transisi Halaman Beranda & Dashboard */
         .page-view {
             display: none;
             width: 100%;
-            animation: pageFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+            min-width: 0;
+            animation: pageFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .page-view.active {
@@ -513,7 +570,7 @@
         }
 
         @keyframes pageFadeIn {
-            from { opacity: 0; transform: translateY(12px); }
+            from { opacity: 0; transform: translateY(10px); }
             to   { opacity: 1; transform: translateY(0); }
         }
 
@@ -522,14 +579,8 @@
            ========================================================= */
         .header {
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             width: 100%;
-            animation: fadeSlideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        @keyframes fadeSlideDown {
-            from { opacity: 0; transform: translateY(-16px); }
-            to   { opacity: 1; transform: translateY(0); }
         }
 
         .top-meta-bar {
@@ -545,13 +596,15 @@
         .realtime-clock-pill {
             cursor: pointer;
             user-select: none;
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
         }
 
-        .brand-pill:hover,
-        .realtime-clock-pill:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(27, 67, 50, 0.14);
+        @media (hover: hover) {
+            .brand-pill:hover,
+            .realtime-clock-pill:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(27, 67, 50, 0.14);
+            }
         }
 
         .brand-pill {
@@ -562,12 +615,11 @@
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.82);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
             border: 1px solid rgba(45, 106, 79, 0.22);
             color: var(--leaf-main);
             font-size: 0.74rem;
             font-weight: 700;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
         }
 
@@ -575,14 +627,13 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            padding: 6px 13px;
+            padding: 6px 14px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(45, 106, 79, 0.22);
             color: var(--leaf-deep);
-            font-size: 0.78rem;
+            font-size: 0.79rem;
             font-weight: 700;
             font-variant-numeric: tabular-nums;
             box-shadow: 0 4px 12px rgba(27, 67, 50, 0.06);
@@ -602,7 +653,7 @@
             margin: 0 0 6px 0;
             font-size: clamp(1.45rem, 3vw, 2.2rem);
             font-weight: 800;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.4px;
             text-shadow: 0 2px 12px rgba(255, 255, 255, 0.75);
         }
 
@@ -624,11 +675,10 @@
         }
 
         .last-update {
-            font-size: 0.79rem;
+            font-size: 0.8rem;
             color: var(--leaf-deep);
             background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
             border: 1px solid var(--card-border);
             padding: 7px 14px;
             border-radius: 999px;
@@ -641,9 +691,10 @@
             overflow: hidden;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             font-family: inherit;
-            font-size: 0.79rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--leaf-main);
             background: rgba(255, 255, 255, 0.92);
@@ -652,21 +703,20 @@
             border-radius: 999px;
             cursor: pointer;
             user-select: none;
-            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-                        background-color 0.25s ease,
-                        color 0.25s ease,
-                        box-shadow 0.25s ease;
+            transition: transform 0.18s ease, background-color 0.25s ease, color 0.25s ease;
         }
 
-        .pill-btn:hover {
-            background: var(--leaf-main);
-            color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(27, 67, 50, 0.24);
+        @media (hover: hover) {
+            .pill-btn:hover {
+                background: var(--leaf-main);
+                color: #ffffff;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(27, 67, 50, 0.24);
+            }
         }
 
         .pill-btn:active {
-            transform: scale(0.94);
+            transform: scale(0.95);
         }
 
         .pill-btn.active {
@@ -687,14 +737,13 @@
         .hero-box {
             background: var(--card-bg);
             backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--card-border);
             border-radius: 24px;
             padding: 26px;
             box-shadow: var(--card-shadow);
-            margin-bottom: 24px;
-            position: relative;
-            overflow: hidden;
+            margin-bottom: 22px;
+            width: 100%;
+            min-width: 0;
         }
 
         .hero-badge {
@@ -714,31 +763,33 @@
 
         .hero-box h2 {
             margin: 0 0 10px;
-            font-size: clamp(1.22rem, 2.4vw, 1.65rem);
+            font-size: clamp(1.2rem, 2.4vw, 1.65rem);
             font-weight: 800;
-            color: var(--leaf-deep);
             line-height: 1.3;
+            color: var(--leaf-deep);
         }
 
         .hero-lead {
             margin: 0 0 20px;
-            font-size: 0.91rem;
+            font-size: 0.92rem;
             line-height: 1.65;
             color: var(--text-dark);
         }
 
         .goals-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 14px;
             margin-bottom: 22px;
+            width: 100%;
         }
 
         .goal-item {
-            padding: 17px;
+            padding: 18px;
             border-radius: 18px;
             background: rgba(236, 253, 245, 0.88);
             border: 1px solid rgba(45, 106, 79, 0.16);
+            min-width: 0;
         }
 
         .goal-icon {
@@ -749,7 +800,7 @@
             color: #ffffff;
             display: grid;
             place-items: center;
-            margin-bottom: 11px;
+            margin-bottom: 12px;
         }
 
         .goal-item h3 {
@@ -771,22 +822,28 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 13px 20px;
+            padding: 13px 22px;
             border-radius: 14px;
             border: none;
             background: linear-gradient(135deg, var(--leaf-deep), var(--leaf-main));
             color: #ffffff;
             font-family: inherit;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 800;
             cursor: pointer;
             box-shadow: 0 10px 22px rgba(27, 67, 50, 0.25);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .cta-dashboard-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 28px rgba(27, 67, 50, 0.32);
+        @media (hover: hover) {
+            .cta-dashboard-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 14px 28px rgba(27, 67, 50, 0.32);
+            }
+        }
+
+        .cta-dashboard-btn:active {
+            transform: scale(0.97);
         }
 
         .section-heading {
@@ -796,12 +853,12 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
-            margin: 8px 0 14px;
+            margin: 6px 0 14px;
         }
 
         .section-heading h2 {
             margin: 0;
-            font-size: 1.1rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: #102a1e;
             text-shadow: 0 1px 8px rgba(255, 255, 255, 0.7);
@@ -811,15 +868,15 @@
             font-size: 0.75rem;
             font-weight: 700;
             color: var(--leaf-deep);
-            background: rgba(255, 255, 255, 0.84);
-            padding: 4px 11px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 4px 12px;
             border-radius: 999px;
             border: 1px solid var(--card-border);
         }
 
         .sensor-docs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 16px;
             width: 100%;
             margin-bottom: 24px;
@@ -828,7 +885,6 @@
         .doc-card {
             background: var(--card-bg);
             backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--card-border);
             border-radius: 22px;
             padding: 20px;
@@ -836,18 +892,22 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            min-width: 0;
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .doc-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(13, 40, 24, 0.2);
+        @media (hover: hover) {
+            .doc-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 40px rgba(13, 40, 24, 0.2);
+            }
         }
 
         .doc-card-header {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
+            flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 12px;
         }
@@ -856,14 +916,15 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            min-width: 0;
         }
 
         .doc-card-title h3 {
             margin: 0;
             font-size: 0.98rem;
             font-weight: 800;
-            color: var(--leaf-deep);
             line-height: 1.3;
+            color: var(--leaf-deep);
         }
 
         .doc-pin-badge {
@@ -874,7 +935,6 @@
             background: rgba(45, 106, 79, 0.12);
             color: var(--leaf-main);
             white-space: nowrap;
-            flex-shrink: 0;
         }
 
         .doc-card p {
@@ -892,12 +952,12 @@
             background: rgba(236, 253, 245, 0.88);
             border: 1px solid rgba(45, 106, 79, 0.14);
             font-size: 0.78rem;
+            line-height: 1.45;
             color: var(--text-muted);
         }
 
         .doc-specs li {
             margin-bottom: 5px;
-            line-height: 1.45;
         }
 
         .doc-specs li:last-child {
@@ -915,8 +975,8 @@
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-bottom: 24px;
+            gap: 10px;
+            margin-bottom: 22px;
         }
 
         .notif-bar {
@@ -931,19 +991,21 @@
             gap: 12px;
             flex-wrap: wrap;
             backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
             cursor: pointer;
             user-select: none;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.35s ease,
-                        background-color 0.35s ease,
-                        border-color 0.35s ease;
+            transition: transform 0.25s ease, box-shadow 0.35s ease, background-color 0.35s ease;
             box-shadow: 0 10px 26px rgba(13, 40, 24, 0.12);
         }
 
-        .notif-bar:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 30px rgba(13, 40, 24, 0.18);
+        @media (hover: hover) {
+            .notif-bar:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 14px 30px rgba(13, 40, 24, 0.18);
+            }
+        }
+
+        .notif-bar:active {
+            transform: scale(0.985);
         }
 
         .notif-bar.state-checking {
@@ -959,13 +1021,13 @@
         }
 
         .notif-bar.state-warn {
-            background: rgba(254, 243, 199, 0.97);
+            background: rgba(254, 243, 199, 0.96);
             border: 1.5px solid rgba(245, 158, 11, 0.5);
             color: #92400e;
         }
 
         .notif-bar.state-red {
-            background: rgba(254, 226, 226, 0.97);
+            background: rgba(254, 226, 226, 0.96);
             border: 1.5px solid rgba(220, 38, 38, 0.45);
             color: #991b1b;
         }
@@ -974,8 +1036,8 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            min-width: 0;
             flex: 1;
-            min-width: 210px;
         }
 
         .banner-icon {
@@ -990,15 +1052,17 @@
 
         .banner-text {
             text-align: left;
+            min-width: 0;
+            flex: 1;
         }
 
         .banner-category {
             display: inline-block;
-            font-size: 0.66rem;
+            font-size: 0.65rem;
             font-weight: 800;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
-            opacity: 0.78;
+            opacity: 0.8;
             margin-bottom: 2px;
         }
 
@@ -1006,20 +1070,21 @@
             margin: 0 0 2px 0;
             font-size: 0.95rem;
             font-weight: 800;
+            line-height: 1.3;
         }
 
         .banner-text p {
             margin: 0;
             font-size: 0.8rem;
+            line-height: 1.4;
             opacity: 0.92;
             font-weight: 500;
-            line-height: 1.4;
         }
 
         .banner-right-tag {
-            font-size: 0.73rem;
+            font-size: 0.72rem;
             font-weight: 800;
-            padding: 6px 13px;
+            padding: 5px 12px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.88);
             font-variant-numeric: tabular-nums;
@@ -1029,23 +1094,23 @@
         /* POP-UP TOAST NOTIFICATION */
         .toast-container {
             position: fixed;
-            top: calc(16px + env(safe-area-inset-top, 0px));
-            right: 16px;
+            top: 20px;
+            right: 20px;
             z-index: 999;
             display: flex;
             flex-direction: column;
             gap: 10px;
             pointer-events: none;
-            width: min(380px, calc(100vw - 32px));
+            max-width: calc(100vw - 40px);
         }
 
         .toast-alert {
             pointer-events: auto;
-            width: 100%;
-            padding: 13px 15px;
+            min-width: 280px;
+            max-width: 390px;
+            padding: 13px 16px;
             border-radius: 16px;
             backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
             display: flex;
             align-items: flex-start;
@@ -1075,7 +1140,7 @@
 
         .toast-badge {
             display: inline-block;
-            font-size: 0.65rem;
+            font-size: 0.64rem;
             font-weight: 800;
             letter-spacing: 0.5px;
             text-transform: uppercase;
@@ -1102,25 +1167,26 @@
             background: none;
             border: none;
             color: currentColor;
-            opacity: 0.6;
+            opacity: 0.65;
             cursor: pointer;
-            font-size: 1.15rem;
+            font-size: 1.25rem;
             line-height: 1;
-            padding: 0 2px;
+            padding: 0 4px;
+            flex-shrink: 0;
         }
 
         @keyframes slideInToast {
-            from { opacity: 0; transform: translateX(30px) scale(0.96); }
-            to   { opacity: 1; transform: translateX(0) scale(1); }
+            from { opacity: 0; transform: translateY(-14px) scale(0.96); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         /* GRID & KARTU SENSOR */
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 18px;
             width: 100%;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
             transition: opacity 0.35s ease;
         }
 
@@ -1134,57 +1200,44 @@
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--card-border);
-            border-radius: 24px;
-            padding: 20px 18px 22px;
+            border-radius: 22px;
+            padding: 20px 16px 22px;
             box-shadow: var(--card-shadow);
             text-align: center;
             overflow: hidden;
             cursor: pointer;
             user-select: none;
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.3s ease,
-                        border-color 0.3s ease,
-                        opacity 0.3s ease;
+            min-width: 0;
+            transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
         }
 
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 65%;
-            height: 100%;
-            background: linear-gradient(
-                120deg,
-                transparent 0%,
-                rgba(255, 255, 255, 0.6) 50%,
-                transparent 100%
-            );
-            transform: skewX(-22deg);
-            pointer-events: none;
-            transition: left 0.65s ease;
-            z-index: 2;
+        @media (hover: hover) {
+            .card:hover {
+                transform: translateY(-6px);
+                border-color: rgba(64, 145, 108, 0.55);
+                box-shadow: 0 20px 40px rgba(13, 40, 24, 0.2);
+                opacity: 1 !important;
+            }
+            .card:hover .sensor-icon {
+                transform: rotate(-8deg) scale(1.1);
+                background: var(--leaf-main);
+                color: #ffffff;
+            }
+            .card:hover .gauge-wrapper {
+                transform: scale(1.04);
+            }
         }
 
-        .card:hover::before { left: 145%; }
-
-        .card:hover {
-            transform: translateY(-6px) scale(1.01);
-            border-color: rgba(64, 145, 108, 0.55);
-            box-shadow: 0 22px 44px rgba(13, 40, 24, 0.22);
-            opacity: 1 !important;
-        }
-
-        .card:active { transform: scale(0.965); }
+        .card:active { transform: scale(0.97); }
 
         .card.data-updated {
             animation: cardDataFlash 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         @keyframes cardDataFlash {
-            0%   { box-shadow: 0 16px 38px rgba(13, 40, 24, 0.16); }
-            45%  { box-shadow: 0 0 0 5px rgba(116, 198, 157, 0.36), 0 20px 42px rgba(13, 40, 24, 0.22); border-color: rgba(64, 145, 108, 0.7); }
-            100% { box-shadow: 0 16px 38px rgba(13, 40, 24, 0.16); }
+            0%   { box-shadow: 0 14px 34px rgba(13, 40, 24, 0.14); }
+            45%  { box-shadow: 0 0 0 4px rgba(116, 198, 157, 0.38), 0 18px 38px rgba(13, 40, 24, 0.2); border-color: rgba(64, 145, 108, 0.7); }
+            100% { box-shadow: 0 14px 34px rgba(13, 40, 24, 0.14); }
         }
 
         .click-ripple {
@@ -1205,23 +1258,17 @@
             position: absolute;
             bottom: -14px;
             right: -14px;
-            width: 95px;
-            height: 95px;
+            width: 85px;
+            height: 85px;
             opacity: 0.06;
             pointer-events: none;
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-        }
-
-        .card:hover .card-leaf-watermark {
-            transform: rotate(-12deg) scale(1.14);
-            opacity: 0.13;
         }
 
         .card-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             margin-bottom: 12px;
         }
 
@@ -1230,54 +1277,47 @@
             align-items: center;
             gap: 8px;
             text-align: left;
+            min-width: 0;
         }
 
         .sensor-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
             display: grid;
             place-items: center;
             background: rgba(64, 145, 108, 0.14);
             color: var(--leaf-main);
             flex-shrink: 0;
-            transition: transform 0.35s ease, background-color 0.3s ease, color 0.3s ease;
-        }
-
-        .card:hover .sensor-icon {
-            transform: rotate(-8deg) scale(1.12);
-            background: var(--leaf-main);
-            color: #ffffff;
+            transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
         }
 
         .card h3 {
             margin: 0;
             color: var(--leaf-deep);
-            font-size: 0.94rem;
+            font-size: 0.9rem;
             font-weight: 700;
             line-height: 1.25;
         }
 
         .sensor-chip {
-            font-size: 0.67rem;
+            font-size: 0.65rem;
             font-weight: 700;
             color: var(--text-muted);
             background: rgba(45, 106, 79, 0.1);
-            padding: 3px 8px;
-            border-radius: 8px;
+            padding: 3px 7px;
+            border-radius: 7px;
             white-space: nowrap;
             flex-shrink: 0;
         }
 
         .gauge-wrapper {
             position: relative;
-            margin: 6px auto 8px;
-            width: 158px;
-            height: 158px;
-            transition: transform 0.35s ease;
+            margin: 4px auto 8px;
+            width: 150px;
+            height: 150px;
+            transition: transform 0.3s ease;
         }
-
-        .card:hover .gauge-wrapper { transform: scale(1.04); }
 
         .circular-chart {
             display: block;
@@ -1322,7 +1362,7 @@
         }
 
         .scale-range {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
             font-weight: 600;
             margin-bottom: 12px;
@@ -1332,14 +1372,15 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            padding: 7px 15px;
+            gap: 5px;
+            padding: 6px 13px;
             border-radius: 999px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             color: var(--safe-text);
             background-color: var(--safe-bg);
             border: 1px solid rgba(45, 106, 79, 0.18);
+            max-width: 100%;
             transition: all 0.3s ease;
         }
 
@@ -1364,7 +1405,7 @@
 
         @keyframes pulseAlert {
             0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.3); }
-            50%  { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+            50%  { transform: scale(1.03); box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); }
             100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
         }
 
@@ -1380,6 +1421,7 @@
             box-shadow: var(--card-shadow);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
+            min-width: 0;
         }
 
         .motor-panel-heading {
@@ -1387,14 +1429,14 @@
             align-items: flex-start;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 18px;
+            gap: 10px;
+            margin-bottom: 16px;
         }
 
         .motor-panel-heading h2 {
-            margin: 0 0 5px;
+            margin: 0 0 4px;
             color: var(--leaf-deep);
-            font-size: 1.12rem;
+            font-size: 1.1rem;
             font-weight: 800;
         }
 
@@ -1409,7 +1451,7 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            padding: 7px 11px;
+            padding: 6px 11px;
             border-radius: 999px;
             background: #ecfdf5;
             color: #166534;
@@ -1440,32 +1482,35 @@
             padding: 18px;
             border-radius: 18px;
             border: 1px solid rgba(45, 106, 79, 0.16);
-            background: linear-gradient(145deg, rgba(236, 253, 245, 0.94), rgba(255, 255, 255, 0.98));
+            background: linear-gradient(145deg, rgba(236, 253, 245, 0.92), rgba(255, 255, 255, 0.96));
             margin-bottom: 16px;
         }
 
         .actuator-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
             margin-bottom: 16px;
+            width: 100%;
         }
 
         .actuator-card {
-            padding: 15px 16px;
+            padding: 14px 15px;
             border-radius: 16px;
             background: rgba(248, 252, 249, 0.96);
             border: 1px solid rgba(45, 106, 79, 0.16);
             display: flex;
             flex-direction: column;
             gap: 6px;
+            min-width: 0;
         }
 
         .actuator-card-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
         .actuator-name {
@@ -1477,7 +1522,7 @@
         .actuator-pin {
             font-size: 0.67rem;
             font-weight: 700;
-            padding: 2px 8px;
+            padding: 2px 7px;
             border-radius: 6px;
             background: rgba(45, 106, 79, 0.1);
             color: var(--text-muted);
@@ -1494,7 +1539,7 @@
         .actuator-state.danger { color: #b91c1c; }
 
         .actuator-desc {
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
             line-height: 1.45;
         }
@@ -1520,7 +1565,8 @@
             color: var(--leaf-main);
             background: rgba(45, 106, 79, 0.09);
             padding: 5px 11px;
-            border-radius: 999px;
+            border-radius: 12px;
+            line-height: 1.35;
         }
 
         .motor-toggle-row {
@@ -1530,6 +1576,11 @@
             gap: 14px;
         }
 
+        .motor-toggle-info {
+            min-width: 0;
+            flex: 1;
+        }
+
         .motor-toggle-label {
             color: var(--leaf-deep);
             font-weight: 800;
@@ -1537,9 +1588,9 @@
         }
 
         .motor-toggle-sub {
-            margin: 3px 0 0;
+            margin: 4px 0 0;
             color: var(--text-muted);
-            font-size: 0.77rem;
+            font-size: 0.78rem;
             line-height: 1.45;
         }
 
@@ -1593,7 +1644,7 @@
             align-items: center;
             gap: 7px;
             margin-top: 10px;
-            padding: 6px 12px;
+            padding: 5px 12px;
             border-radius: 999px;
             font-size: 0.76rem;
             font-weight: 800;
@@ -1612,20 +1663,30 @@
         .motor-note {
             margin: 14px 0 0;
             color: var(--text-muted);
-            font-size: 0.73rem;
+            font-size: 0.74rem;
             line-height: 1.55;
         }
 
         /* =========================================================
-           RESPONSIVE MOBILE (SIDEBAR JADI DRAWER)
+           BREAKPOINT TABLET & LAYAR MENENGAH (≤ 1080px)
+           ========================================================= */
+        @media (max-width: 1080px) {
+            .grid-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .goals-grid,
+            .sensor-docs-grid,
+            .actuator-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* =========================================================
+           BREAKPOINT MOBILE / HP (≤ 860px)
            ========================================================= */
         @media (max-width: 860px) {
-            .mobile-menu-btn {
-                display: grid;
-            }
-
-            .sidebar-close-btn {
-                display: grid;
+            .mobile-topbar {
+                display: flex;
             }
 
             .sidebar {
@@ -1636,18 +1697,158 @@
                 transform: translateX(0);
             }
 
+            .sidebar-close-btn {
+                display: grid;
+            }
+
             .content-area {
                 margin-left: 0;
-                padding: calc(64px + env(safe-area-inset-top, 0px)) 14px calc(48px + env(safe-area-inset-bottom, 0px));
+                padding: 72px 14px 44px;
+            }
+
+            .toast-container {
+                top: 66px;
+                left: 12px;
+                right: 12px;
+                max-width: none;
+            }
+
+            .toast-alert {
+                min-width: 0;
+                width: 100%;
+                max-width: 100%;
             }
         }
 
-        @media (max-width: 650px) {
-            .motor-panel, .hero-box { padding: 18px 16px; border-radius: 20px; }
-            .motor-control-card { padding: 15px; }
-            .doc-card { padding: 18px 16px; }
-            .cta-dashboard-btn { width: 100%; }
-            .banner-right-tag { margin-left: 52px; }
+        /* =========================================================
+           BREAKPOINT PONSEL COMPACT (≤ 600px)
+           ========================================================= */
+        @media (max-width: 600px) {
+            .goals-grid,
+            .sensor-docs-grid,
+            .actuator-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            /* 4 Kartu Sensor tetap rapi dalam grid 2x2 di layar HP */
+            .grid-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 11px;
+            }
+
+            .card {
+                border-radius: 18px;
+                padding: 14px 10px 15px;
+            }
+
+            .card-top {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 5px;
+                margin-bottom: 8px;
+            }
+
+            .card-title-group {
+                justify-content: center;
+                gap: 6px;
+            }
+
+            .sensor-icon {
+                width: 26px;
+                height: 26px;
+                border-radius: 8px;
+            }
+
+            .sensor-icon svg {
+                width: 15px;
+                height: 15px;
+            }
+
+            .card h3 {
+                font-size: 0.8rem;
+            }
+
+            .sensor-chip {
+                font-size: 0.6rem;
+                padding: 2px 6px;
+            }
+
+            .gauge-wrapper {
+                width: 114px;
+                height: 114px;
+                margin: 2px auto 6px;
+            }
+
+            .scale-range {
+                font-size: 0.65rem;
+                margin-bottom: 8px;
+            }
+
+            .status-badge {
+                font-size: 0.69rem;
+                padding: 5px 9px;
+            }
+
+            .notif-bar {
+                padding: 12px 14px;
+                border-radius: 16px;
+            }
+
+            .banner-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .banner-text h4 {
+                font-size: 0.88rem;
+            }
+
+            .banner-text p {
+                font-size: 0.76rem;
+            }
+
+            .banner-right-tag {
+                font-size: 0.68rem;
+                padding: 4px 10px;
+            }
+
+            .hero-box,
+            .motor-panel {
+                padding: 16px;
+                border-radius: 20px;
+            }
+
+            .motor-control-card {
+                padding: 14px;
+            }
+
+            .cta-dashboard-btn {
+                width: 100%;
+                padding: 12px 16px;
+                font-size: 0.85rem;
+            }
+
+            .status-bar {
+                gap: 6px;
+            }
+
+            .last-update,
+            .pill-btn {
+                font-size: 0.74rem;
+                padding: 6px 11px;
+            }
+        }
+
+        /* Layar Ponsel Sangat Sempit (≤ 340px) */
+        @media (max-width: 340px) {
+            .grid-container {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .gauge-wrapper {
+                width: 136px;
+                height: 136px;
+            }
         }
     </style>
 </head>
@@ -1656,82 +1857,22 @@
     <!-- Container Pop-up Toast Notifikasi -->
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-    <!-- Tombol Hamburger Mobile -->
-    <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" onclick="toggleMobileSidebar()">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-    </button>
+    <!-- Bilah Atas Khusus Layar HP -->
+    <header class="mobile-topbar">
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" onclick="toggleMobileSidebar()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+        <div class="mobile-topbar-title">
+            <span id="mobile-active-page">Beranda RC Car</span>
+        </div>
+        <span id="mobile-esp-badge" class="mobile-status-chip">ESP32...</span>
+    </header>
 
-    <!-- Overlay Gelap saat Drawer Mobile Terbuka -->
     <div id="sidebar-overlay" class="sidebar-overlay" onclick="closeMobileSidebar()"></div>
-
-    <!-- =========================================================
-         SIDEBAR NAVIGASI (BERANDA & DASHBOARD) - DI LUAR .app-layout
-         ========================================================= -->
-    <aside id="app-sidebar" class="sidebar" aria-label="Navigasi Utama">
-        <div>
-            <div class="sidebar-brand">
-                <div class="sidebar-brand-left">
-                    <div class="sidebar-logo">
-                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                        </svg>
-                    </div>
-                    <div class="sidebar-brand-text">
-                        <h2>RC Telemetry</h2>
-                        <span>Forest Edition • ESP32</span>
-                    </div>
-                </div>
-                <button class="sidebar-close-btn" type="button" aria-label="Tutup Menu Navigasi" onclick="closeMobileSidebar()">×</button>
-            </div>
-
-            <div class="sidebar-menu-label">Menu Utama</div>
-            <nav class="sidebar-nav">
-                <button id="nav-beranda" class="nav-btn active interactive-tap" data-sfx="button" type="button" onclick="switchPage('beranda')">
-                    <span class="nav-btn-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                            <polyline points="9 22 9 12 15 12 15 22"/>
-                        </svg>
-                    </span>
-                    <span class="nav-btn-info">
-                        <span>Beranda</span>
-                        <span class="nav-btn-sub">Tujuan & Penjelasan Sensor</span>
-                    </span>
-                </button>
-
-                <button id="nav-dashboard" class="nav-btn interactive-tap" data-sfx="button" type="button" onclick="switchPage('dashboard')">
-                    <span class="nav-btn-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="7" height="7" rx="1"/>
-                            <rect x="14" y="3" width="7" height="7" rx="1"/>
-                            <rect x="14" y="14" width="7" height="7" rx="1"/>
-                            <rect x="3" y="14" width="7" height="7" rx="1"/>
-                        </svg>
-                    </span>
-                    <span class="nav-btn-info">
-                        <span>Dashboard</span>
-                        <span class="nav-btn-sub">Monitoring Sensor & Aktuator</span>
-                    </span>
-                </button>
-            </nav>
-        </div>
-
-        <div class="sidebar-footer">
-            <div class="sidebar-status-row">
-                <span class="sidebar-status-label">ESP32</span>
-                <span id="sidebar-esp-state" class="sidebar-status-val">Mengecek...</span>
-            </div>
-            <div class="sidebar-status-row">
-                <span class="sidebar-status-label">Driver Motor</span>
-                <span id="sidebar-motor-state" class="sidebar-status-val">MENYALA</span>
-            </div>
-        </div>
-    </aside>
 
     <!-- Partikel Kunang-Kunang & Embun Hutan -->
     <div class="forest-particles" aria-hidden="true">
@@ -1855,6 +1996,71 @@
 
     <div class="app-layout">
         <!-- =========================================================
+             SIDEBAR NAVIGASI (BERANDA & DASHBOARD)
+             ========================================================= -->
+        <aside id="app-sidebar" class="sidebar" aria-label="Navigasi Utama">
+            <div>
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-left">
+                        <div class="sidebar-logo">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                            </svg>
+                        </div>
+                        <div class="sidebar-brand-text">
+                            <h2>RC Telemetry</h2>
+                            <span>Forest Edition • ESP32</span>
+                        </div>
+                    </div>
+                    <button class="sidebar-close-btn" type="button" aria-label="Tutup Menu" onclick="closeMobileSidebar()">×</button>
+                </div>
+
+                <div class="sidebar-menu-label">Menu Utama</div>
+                <nav class="sidebar-nav">
+                    <button id="nav-beranda" class="nav-btn active interactive-tap" data-sfx="button" type="button" onclick="switchPage('beranda')">
+                        <span class="nav-btn-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                        </span>
+                        <span class="nav-btn-info">
+                            <span>Beranda</span>
+                            <span class="nav-btn-sub">Tujuan &amp; Penjelasan Sensor</span>
+                        </span>
+                    </button>
+
+                    <button id="nav-dashboard" class="nav-btn interactive-tap" data-sfx="button" type="button" onclick="switchPage('dashboard')">
+                        <span class="nav-btn-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            </svg>
+                        </span>
+                        <span class="nav-btn-info">
+                            <span>Dashboard</span>
+                            <span class="nav-btn-sub">Monitoring Sensor &amp; Aktuator</span>
+                        </span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-status-row">
+                    <span class="sidebar-status-label">ESP32</span>
+                    <span id="sidebar-esp-state" class="sidebar-status-val">Mengecek...</span>
+                </div>
+                <div class="sidebar-status-row">
+                    <span class="sidebar-status-label">Driver Motor</span>
+                    <span id="sidebar-motor-state" class="sidebar-status-val">MENYALA</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =========================================================
              AREA KONTEN UTAMA
              ========================================================= -->
         <div class="content-area">
@@ -1866,11 +2072,12 @@
                                 <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
                                 <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
                             </svg>
-                            <span>Sistem Telemetri & Navigasi Otonom</span>
+                            <span>Sistem Telemetri &amp; Navigasi Otonom</span>
                         </div>
 
+                        <!-- Jam & Tanggal Real-Time -->
                         <div class="realtime-clock-pill interactive-tap" data-sfx="tap" title="Waktu Sistem Real-Time">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"/>
                                 <polyline points="12 6 12 12 16 14"/>
                             </svg>
@@ -1907,7 +2114,7 @@
                 <div id="view-beranda" class="page-view active">
                     <section class="hero-box">
                         <span class="hero-badge">Tujuan Proyek Mobil RC</span>
-                        <h2>Robot Penjelajah Pemantau Lingkungan & Penghindar Rintangan Otonom</h2>
+                        <h2>Robot Penjelajah Pemantau Lingkungan &amp; Penghindar Rintangan Otonom</h2>
                         <p class="hero-lead">
                             Mobil RC berbasis mikrokontroler <strong>ESP32</strong> ini dirancang untuk bergerak secara mandiri memantau kondisi kualitas udara dan suhu di area yang sulit dijangkau atau berpotensi berbahaya, sekaligus mengirimkan data telemetri secara <em>real-time</em> ke antarmuka web dan memberikan peringatan darurat otomatis.
                         </p>
@@ -1945,13 +2152,13 @@
                                         <line x1="12" y1="20" x2="12.01" y2="20"/>
                                     </svg>
                                 </div>
-                                <h3>3. Telemetri IoT & Alert WhatsApp</h3>
+                                <h3>3. Telemetri IoT &amp; Alert WhatsApp</h3>
                                 <p>Menyinkronkan pembacaan sensor ke <strong>Firebase Realtime Database</strong>, mengendalikan driver motor dari jarak jauh, serta mengirim pesan peringatan otomatis ke WhatsApp via Fonnte.</p>
                             </div>
                         </div>
 
                         <button class="cta-dashboard-btn interactive-tap" data-sfx="button" type="button" onclick="switchPage('dashboard')">
-                            <span>Buka Dashboard Monitoring & Aktuator</span>
+                            <span>Buka Dashboard Monitoring &amp; Aktuator</span>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                                 <polyline points="12 5 19 12 12 19"/>
@@ -1965,6 +2172,7 @@
                     </div>
 
                     <section class="sensor-docs-grid">
+                        <!-- Penjelasan Sensor DHT22 -->
                         <article class="doc-card">
                             <div>
                                 <div class="doc-card-header">
@@ -1974,7 +2182,7 @@
                                                 <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
                                             </svg>
                                         </div>
-                                        <h3>Sensor Suhu & Kelembapan (DHT22)</h3>
+                                        <h3>Sensor Suhu &amp; Kelembapan (DHT22)</h3>
                                     </div>
                                     <span class="doc-pin-badge">GPIO 15</span>
                                 </div>
@@ -1984,11 +2192,12 @@
                             </div>
                             <ul class="doc-specs">
                                 <li><strong>Interval Pembacaan:</strong> Setiap 3 detik ke node <code>/Sensor</code></li>
-                                <li><strong>Ambang Bahaya Suhu:</strong> > 40,0°C (memicu buzzer & alert WA)</li>
-                                <li><strong>Ambang Bahaya Kelembapan:</strong> > 80,0%</li>
+                                <li><strong>Ambang Bahaya Suhu:</strong> &gt; 40,0°C (memicu buzzer &amp; alert WA)</li>
+                                <li><strong>Ambang Bahaya Kelembapan:</strong> &gt; 80,0%</li>
                             </ul>
                         </article>
 
+                        <!-- Penjelasan Sensor MQ-2 -->
                         <article class="doc-card">
                             <div>
                                 <div class="doc-card-header">
@@ -2000,7 +2209,7 @@
                                                 <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
                                             </svg>
                                         </div>
-                                        <h3>Sensor Gas & Asap (MQ-2)</h3>
+                                        <h3>Sensor Gas &amp; Asap (MQ-2)</h3>
                                     </div>
                                     <span class="doc-pin-badge">GPIO 36 (ADC)</span>
                                 </div>
@@ -2011,10 +2220,11 @@
                             <ul class="doc-specs">
                                 <li><strong>Interval Upload:</strong> Setiap 2 detik ke node <code>/Sensor/Gas</code></li>
                                 <li><strong>Resolusi Pembacaan:</strong> 0 – 4095 Raw ADC</li>
-                                <li><strong>Ambang Bahaya Gas:</strong> > 2000 ADC</li>
+                                <li><strong>Ambang Bahaya Gas:</strong> &gt; 2000 ADC</li>
                             </ul>
                         </article>
 
+                        <!-- Penjelasan Sensor HC-SR04 -->
                         <article class="doc-card">
                             <div>
                                 <div class="doc-card-header">
@@ -2046,11 +2256,13 @@
                      HALAMAN 2: DASHBOARD (MONITORING SENSOR & AKTUATOR)
                      ===================================================== -->
                 <div id="view-dashboard" class="page-view">
+                    <!-- 2 BAR NOTIFIKASI TERPISAH -->
                     <div class="banners-stack">
+                        <!-- BAR 1: MODUL KONEKSI PERANGKAT ESP32 -->
                         <div id="esp-banner" class="notif-bar state-checking interactive-tap" data-sfx="card" role="status">
                             <div class="banner-left">
                                 <div id="esp-banner-icon" class="banner-icon">
-                                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>
                                     </svg>
                                 </div>
@@ -2063,10 +2275,11 @@
                             <div id="esp-banner-tag" class="banner-right-tag">MENGECEK</div>
                         </div>
 
+                        <!-- BAR 2: MODUL PEMBACAAN NILAI SENSOR -->
                         <div id="sensor-banner" class="notif-bar state-checking interactive-tap" data-sfx="card" role="status">
                             <div class="banner-left">
                                 <div id="sensor-banner-icon" class="banner-icon">
-                                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
                                     </svg>
                                 </div>
@@ -2095,11 +2308,11 @@
                             <div class="card-top">
                                 <div class="card-title-group">
                                     <div class="sensor-icon">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
                                         </svg>
                                     </div>
-                                    <h3>Suhu Lingkungan</h3>
+                                    <h3>Suhu</h3>
                                 </div>
                                 <span class="sensor-chip">DHT22</span>
                             </div>
@@ -2113,7 +2326,7 @@
                                 </svg>
                             </div>
 
-                            <div class="scale-range">Ambang Bahaya: > 40°C</div>
+                            <div class="scale-range">Batas: &gt; 40°C</div>
                             <div id="status-temp" class="status-badge status-offline">Tidak Terbaca</div>
                         </section>
 
@@ -2125,11 +2338,11 @@
                             <div class="card-top">
                                 <div class="card-title-group">
                                     <div class="sensor-icon">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
                                         </svg>
                                     </div>
-                                    <h3>Kelembapan Udara</h3>
+                                    <h3>Kelembapan</h3>
                                 </div>
                                 <span class="sensor-chip">DHT22</span>
                             </div>
@@ -2143,7 +2356,7 @@
                                 </svg>
                             </div>
 
-                            <div class="scale-range">Ambang Bahaya: > 80%</div>
+                            <div class="scale-range">Batas: &gt; 80%</div>
                             <div id="status-hum" class="status-badge status-offline">Tidak Terbaca</div>
                         </section>
 
@@ -2155,13 +2368,13 @@
                             <div class="card-top">
                                 <div class="card-title-group">
                                     <div class="sensor-icon">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
                                             <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
                                             <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
                                         </svg>
                                     </div>
-                                    <h3>Kadar Gas / Asap</h3>
+                                    <h3>Gas / Asap</h3>
                                 </div>
                                 <span class="sensor-chip">MQ-2</span>
                             </div>
@@ -2175,7 +2388,7 @@
                                 </svg>
                             </div>
 
-                            <div class="scale-range">Ambang Bahaya: > 2000 ADC</div>
+                            <div class="scale-range">Batas: &gt; 2000 ADC</div>
                             <div id="status-gas" class="status-badge status-offline">Tidak Terbaca</div>
                         </section>
 
@@ -2187,12 +2400,12 @@
                             <div class="card-top">
                                 <div class="card-title-group">
                                     <div class="sensor-icon">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
                                             <circle cx="12" cy="12" r="3"/>
                                         </svg>
                                     </div>
-                                    <h3>Jarak Rintangan</h3>
+                                    <h3>Jarak</h3>
                                 </div>
                                 <span class="sensor-chip">HC-SR04</span>
                             </div>
@@ -2206,31 +2419,32 @@
                                 </svg>
                             </div>
 
-                            <div class="scale-range">Batas Menghindar: ≤ 35 cm</div>
+                            <div class="scale-range">Hindar: ≤ 35 cm</div>
                             <div id="status-dist" class="status-badge status-offline">Tidak Terbaca</div>
                         </section>
                     </main>
 
                     <!-- BAGIAN 2: MONITORING & KONTROL AKTUATOR -->
                     <div class="section-heading">
-                        <h2>Monitoring & Kontrol Aktuator</h2>
+                        <h2>Monitoring &amp; Kontrol Aktuator</h2>
                         <span>Driver L298N • Servo Radar • Buzzer Alarm</span>
                     </div>
 
                     <section class="motor-panel" aria-labelledby="motor-panel-title">
                         <div class="motor-panel-heading">
                             <div>
-                                <h2 id="motor-panel-title">Kendali Driver Motor & Status Aktuator</h2>
+                                <h2 id="motor-panel-title">Kendali Driver Motor &amp; Status Aktuator</h2>
                                 <p>Nyalakan atau matikan driver motor gearbox dari jarak jauh serta pantau status kerja seluruh aktuator.</p>
                             </div>
                             <span id="motor-connection" class="motor-connection">MENYIAPKAN KONTROL</span>
                         </div>
 
+                        <!-- Saklar Utama Driver Motor -->
                         <div class="motor-control-card">
                             <div class="motor-toggle-row">
-                                <div>
+                                <div class="motor-toggle-info">
                                     <div class="motor-toggle-label">Driver Motor Gearbox (L298N)</div>
-                                    <p class="motor-toggle-sub">ON = robot jalan otomatis & menghindari halangan sendiri (≤ 35 cm). OFF = motor dikunci diam.</p>
+                                    <p class="motor-toggle-sub">ON = robot jalan otomatis &amp; menghindari halangan sendiri (≤ 35 cm). OFF = motor dikunci diam.</p>
                                     <span id="motor-status-pill" class="motor-status-pill on">● MENYALA</span>
                                 </div>
                                 <label class="motor-switch">
@@ -2240,10 +2454,11 @@
                             </div>
                         </div>
 
+                        <!-- Kartu Status Real-Time 3 Aktuator Robot -->
                         <div class="actuator-grid">
                             <div class="actuator-card">
                                 <div class="actuator-card-top">
-                                    <span class="actuator-name">Motor DC Kiri & Kanan</span>
+                                    <span class="actuator-name">Motor DC Kiri &amp; Kanan</span>
                                     <span class="actuator-pin">ENA 32 • ENB 33</span>
                                 </div>
                                 <div id="act-motor-state" class="actuator-state">AKTIF • Duty-Cycle 100%</div>
@@ -2261,11 +2476,11 @@
 
                             <div class="actuator-card">
                                 <div class="actuator-card-top">
-                                    <span class="actuator-name">Buzzer & Alert WhatsApp</span>
+                                    <span class="actuator-name">Buzzer &amp; Alert WhatsApp</span>
                                     <span class="actuator-pin">GPIO 21 • Fonnte</span>
                                 </div>
                                 <div id="act-buzzer-state" class="actuator-state">STANDBY • Kondisi Aman</div>
-                                <div id="act-buzzer-desc" class="actuator-desc">Otomatis berbunyi & kirim pesan WA jika suhu, gas, atau kelembapan berlebih.</div>
+                                <div id="act-buzzer-desc" class="actuator-desc">Otomatis berbunyi &amp; kirim pesan WA jika suhu, gas, atau kelembapan berlebih.</div>
                             </div>
                         </div>
 
@@ -2291,6 +2506,7 @@
             const navDashboard = document.getElementById('nav-dashboard');
             const mainTitle = document.getElementById('page-main-title');
             const mainSubtitle = document.getElementById('page-main-subtitle');
+            const mobileActivePage = document.getElementById('mobile-active-page');
 
             if (pageName === 'dashboard') {
                 viewBeranda.classList.remove('active');
@@ -2299,6 +2515,7 @@
                 navDashboard.classList.add('active');
                 mainTitle.textContent = 'Dashboard Monitoring RC Car';
                 mainSubtitle.textContent = 'Pemantauan Sensor Lingkungan & Kendali Aktuator Secara Real-Time';
+                if (mobileActivePage) mobileActivePage.textContent = 'Dashboard RC Car';
             } else {
                 viewDashboard.classList.remove('active');
                 viewBeranda.classList.add('active');
@@ -2306,6 +2523,7 @@
                 navBeranda.classList.add('active');
                 mainTitle.textContent = 'Beranda Sistem Mobil RC';
                 mainSubtitle.textContent = 'Arsitektur Sensor Lingkungan, Tujuan Sistem, dan Kendali Otonom ESP32';
+                if (mobileActivePage) mobileActivePage.textContent = 'Beranda RC Car';
             }
 
             closeMobileSidebar();
@@ -2313,18 +2531,13 @@
         }
 
         function toggleMobileSidebar() {
-            const sidebar = document.getElementById('app-sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            const willOpen = !sidebar.classList.contains('open');
-            sidebar.classList.toggle('open', willOpen);
-            overlay.classList.toggle('open', willOpen);
-            document.body.style.overflow = willOpen ? 'hidden' : '';
+            document.getElementById('app-sidebar').classList.toggle('open');
+            document.getElementById('sidebar-overlay').classList.toggle('open');
         }
 
         function closeMobileSidebar() {
             document.getElementById('app-sidebar').classList.remove('open');
             document.getElementById('sidebar-overlay').classList.remove('open');
-            document.body.style.overflow = '';
         }
 
         // ==========================================
@@ -2350,4 +2563,921 @@
                 hour: '2-digit',
                 minute: '2-digit',
                 second: '2-digit',
-                hour
+                hour12: false
+            }).replace(/\./g, ':');
+        }
+
+        function updateRealtimeClock() {
+            const now = new Date();
+            document.getElementById('live-date').textContent = now.toLocaleDateString('id-ID', {
+                weekday: 'short',
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+            document.getElementById('live-clock').textContent = formatTime24(now);
+        }
+        updateRealtimeClock();
+        setInterval(updateRealtimeClock, 1000);
+
+        function toggleDecorAnimations(shouldRun) {
+            const state = shouldRun ? 'running' : 'paused';
+            document.querySelectorAll(
+                '.sunbeam-glow, .forest-godrays, .forest-mist, ' +
+                '.forest-layer-far, .forest-layer-mid, .forest-layer-front, ' +
+                '.canopy-top-left, .canopy-top-right, body'
+            ).forEach(el => {
+                el.style.animationPlayState = state;
+            });
+        }
+        document.addEventListener('visibilitychange', () => {
+            toggleDecorAnimations(!document.hidden);
+        });
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            toggleDecorAnimations(false);
+        }
+
+        // ==========================================
+        // SISTEM AUDIO & SOUND EFFECT SAAT DIPENCET
+        // ==========================================
+        let audioCtx = null;
+        let alarmEnabled = true;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+        ['pointerdown', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, initAudioContext, { once: true });
+        });
+
+        function playPressSfx(variant = 'button') {
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                if (variant === 'button') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    osc.frequency.exponentialRampToValueAtTime(920, now + 0.065);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.18, now + 0.01);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (variant === 'card') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(640, now + 0.075);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.14, now + 0.012);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(740, now);
+                    osc.frequency.exponentialRampToValueAtTime(480, now + 0.05);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.008);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                }
+            } catch (e) {
+                console.warn("Sound effect tidak dapat diputar:", e);
+            }
+        }
+
+        function spawnRipple(targetEl, clientX, clientY) {
+            if (!targetEl || clientX === undefined || clientY === undefined) return;
+            const rect = targetEl.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height) * 0.65;
+            const ripple = document.createElement('span');
+            ripple.className = 'click-ripple';
+            ripple.style.width = `${size}px`;
+            ripple.style.height = `${size}px`;
+            ripple.style.left = `${clientX - rect.left - size / 2}px`;
+            ripple.style.top = `${clientY - rect.top - size / 2}px`;
+            targetEl.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 620);
+        }
+
+        document.addEventListener('pointerdown', (e) => {
+            const btn = e.target.closest('.pill-btn, .nav-btn, .cta-dashboard-btn');
+            if (btn) {
+                playPressSfx('button');
+                spawnRipple(btn, e.clientX, e.clientY);
+                return;
+            }
+
+            const closeBtn = e.target.closest('.toast-close');
+            if (closeBtn) {
+                playPressSfx('tap');
+                return;
+            }
+
+            const tapTarget = e.target.closest('.interactive-tap');
+            if (tapTarget) {
+                const sfxType = tapTarget.dataset.sfx || 'card';
+                playPressSfx(sfxType);
+                if (tapTarget.classList.contains('card') || tapTarget.classList.contains('notif-bar')) {
+                    spawnRipple(tapTarget, e.clientX, e.clientY);
+                }
+            }
+        });
+
+        let lastAlarmPlayedAt = 0;
+        const ALARM_MIN_GAP_MS = 400;
+
+        function playAlarmSound(type = 'connected') {
+            if (!alarmEnabled) return;
+
+            const nowMs = performance.now();
+            if (nowMs - lastAlarmPlayedAt < ALARM_MIN_GAP_MS) return;
+            lastAlarmPlayedAt = nowMs;
+
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                if (type === 'connected') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+                        gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+                        gain.gain.exponentialRampToValueAtTime(0.24, now + idx * 0.11 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.24);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.11);
+                        osc.stop(now + idx * 0.11 + 0.25);
+                    });
+                } else if (type === 'disconnected') {
+                    [440, 329.63].forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+                        gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+                        gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.16 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.28);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.16);
+                        osc.stop(now + idx * 0.16 + 0.3);
+                    });
+                } else if (type === 'sensor-alert') {
+                    [880, 880].forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.14 + 0.015);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.11);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.12);
+                    });
+                }
+            } catch (e) {
+                console.warn("Audio alarm tidak dapat diputar:", e);
+            }
+        }
+
+        function toggleAlarmSound() {
+            const btn = document.getElementById('alarm-toggle');
+            const label = document.getElementById('alarm-btn-text');
+            alarmEnabled = !alarmEnabled;
+
+            if (alarmEnabled) {
+                btn.classList.add('active');
+                btn.classList.remove('muted');
+                label.textContent = "Alarm Suara: Aktif";
+                playAlarmSound('connected');
+            } else {
+                btn.classList.remove('active');
+                btn.classList.add('muted');
+                label.textContent = "Alarm Suara: Mati";
+            }
+        }
+
+        function showToast(category, variant, title, description) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast-alert toast-${variant}`;
+
+            const iconSvg = category === 'ESP32'
+                ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>`
+                : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`;
+
+            const badgeLabel = category === 'ESP32' ? 'KONEKSI ESP32' : 'PEMBACAAN SENSOR';
+
+            toast.innerHTML = `
+                <div style="margin-top:2px; flex-shrink:0;">${iconSvg}</div>
+                <div class="toast-body">
+                    <span class="toast-badge">${badgeLabel}</span>
+                    <p class="toast-title">${title}</p>
+                    <p class="toast-desc">${description}</p>
+                </div>
+                <button class="toast-close" aria-label="Tutup">×</button>
+            `;
+
+            toast.querySelector('.toast-close').onclick = () => toast.remove();
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateY(-10px)';
+                    toast.style.transition = 'all 0.3s ease';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 5500);
+        }
+
+        // =========================================================================
+        // MODUL A: KONTROLER KONEKSI PERANGKAT ESP32
+        // =========================================================================
+        const EspConnectionController = (() => {
+            const INITIAL_CHECK_MS = 6500;
+            const OFFLINE_TIMEOUT_MS = 12000;
+
+            let isConnected = null;
+            let initialHeartbeat = undefined;
+            let watchdogTimer = null;
+
+            const banner = document.getElementById('esp-banner');
+            const icon = document.getElementById('esp-banner-icon');
+            const title = document.getElementById('esp-banner-title');
+            const desc = document.getElementById('esp-banner-desc');
+            const tag = document.getElementById('esp-banner-tag');
+            const sidebarEspState = document.getElementById('sidebar-esp-state');
+            const mobileEspBadge = document.getElementById('mobile-esp-badge');
+
+            function setState(connected) {
+                const changed = isConnected !== connected;
+                isConnected = connected;
+
+                if (connected) {
+                    banner.className = "notif-bar state-green interactive-tap";
+                    icon.innerHTML = `
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
+                        </svg>`;
+                    title.textContent = "ESP32 Terhubung & Menyala";
+                    desc.textContent = isSimulationActive
+                        ? "Mode simulasi aktif — perangkat ESP32 virtual terhubung ke dashboard."
+                        : "Perangkat ESP32 aktif mengirim heartbeat tiap 5 detik ke Firebase.";
+                    tag.textContent = "ESP32: TERHUBUNG";
+
+                    if (sidebarEspState) {
+                        sidebarEspState.textContent = "Terhubung";
+                        sidebarEspState.style.color = "#15803d";
+                    }
+                    if (mobileEspBadge) {
+                        mobileEspBadge.textContent = "● Online";
+                        mobileEspBadge.style.background = "#d8f3dc";
+                        mobileEspBadge.style.color = "#1b4332";
+                    }
+
+                    if (changed) {
+                        playAlarmSound('connected');
+                        showToast(
+                            'ESP32',
+                            'green',
+                            'ESP32 Terhubung & Menyala',
+                            'Perangkat ESP32 berhasil terhubung dan mengirim heartbeat ke Firebase.'
+                        );
+                    }
+                } else {
+                    banner.className = "notif-bar state-red interactive-tap";
+                    icon.innerHTML = `
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#991b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
+                        </svg>`;
+                    title.textContent = "ESP32 Tidak Terhubung / Mati";
+                    desc.textContent = "Perangkat ESP32 terputus, belum dicolokkan, atau daya dalam keadaan mati.";
+                    tag.textContent = "ESP32: TERPUTUS";
+
+                    if (sidebarEspState) {
+                        sidebarEspState.textContent = "Terputus";
+                        sidebarEspState.style.color = "#b91c1c";
+                    }
+                    if (mobileEspBadge) {
+                        mobileEspBadge.textContent = "● Offline";
+                        mobileEspBadge.style.background = "#fee2e2";
+                        mobileEspBadge.style.color = "#b91c1c";
+                    }
+
+                    if (changed) {
+                        playAlarmSound('disconnected');
+                        showToast(
+                            'ESP32',
+                            'red',
+                            'ESP32 Tidak Terhubung / Mati',
+                            'Koneksi ESP32 terputus. Periksa kabel daya atau jaringan Wi-Fi perangkat.'
+                        );
+                    }
+                }
+            }
+
+            function kickWatchdog(ms = OFFLINE_TIMEOUT_MS) {
+                clearTimeout(watchdogTimer);
+                watchdogTimer = setTimeout(() => {
+                    if (!isSimulationActive) setState(false);
+                }, ms);
+            }
+
+            const statusStream = new EventSource(`${FIREBASE_URL}${ESP_STATUS_PATH}?auth=${FIREBASE_AUTH}`);
+            const ERROR_GRACE_MS = 3500;
+            let errorGraceTimer = null;
+
+            statusStream.onopen = () => {
+                clearTimeout(errorGraceTimer);
+                if (!isSimulationActive && isConnected === null) {
+                    kickWatchdog(INITIAL_CHECK_MS);
+                }
+            };
+            statusStream.onerror = () => {
+                if (isSimulationActive) return;
+                clearTimeout(errorGraceTimer);
+                errorGraceTimer = setTimeout(() => setState(false), ERROR_GRACE_MS);
+            };
+
+            const onHeartbeatPacket = (event) => {
+                if (isSimulationActive || !event.data) return;
+                try {
+                    const payload = JSON.parse(event.data);
+                    if (!payload) return;
+
+                    let currentHb = null;
+                    if (payload.path === "/") {
+                        currentHb = payload.data && typeof payload.data === "object"
+                            ? payload.data.heartbeat
+                            : payload.data;
+                    } else if (payload.path === "/heartbeat") {
+                        currentHb = payload.data;
+                    }
+
+                    if (initialHeartbeat === undefined) {
+                        initialHeartbeat = currentHb ?? null;
+                        kickWatchdog(INITIAL_CHECK_MS);
+                        return;
+                    }
+
+                    if (currentHb !== null && currentHb !== undefined && currentHb !== initialHeartbeat) {
+                        initialHeartbeat = currentHb;
+                        setState(true);
+                        kickWatchdog(OFFLINE_TIMEOUT_MS);
+                    }
+                } catch (err) {
+                    console.error("Error parsing heartbeat ESP32:", err);
+                }
+            };
+
+            statusStream.addEventListener('put', onHeartbeatPacket);
+            statusStream.addEventListener('patch', onHeartbeatPacket);
+
+            window.addEventListener('beforeunload', () => {
+                statusStream.close();
+            });
+
+            return {
+                setSimulatedState(connected) {
+                    clearTimeout(watchdogTimer);
+                    setState(connected);
+                }
+            };
+        })();
+
+        // =========================================================================
+        // MODUL B: KONTROLER PEMBACAAN NILAI SENSOR & STATUS AKTUATOR
+        // =========================================================================
+        const SensorMonitorController = (() => {
+            const INITIAL_CHECK_MS = 6000;
+            const SENSOR_STALE_MS = 9000;
+
+            let readings = { Suhu: null, Kelembapan: null, Gas: null, Jarak: null };
+            let initialSnapshot = undefined;
+            let lastSensorToastKey = null;
+            let staleTimer = null;
+
+            const banner = document.getElementById('sensor-banner');
+            const icon = document.getElementById('sensor-banner-icon');
+            const title = document.getElementById('sensor-banner-title');
+            const desc = document.getElementById('sensor-banner-desc');
+            const tag = document.getElementById('sensor-banner-tag');
+            const grid = document.getElementById('sensor-grid');
+            const lastUpdateText = document.getElementById('last-update');
+
+            const actServoState = document.getElementById('act-servo-state');
+            const actBuzzerState = document.getElementById('act-buzzer-state');
+
+            function isValidReading(val) {
+                if (val === null || val === undefined || val === "") return false;
+                const num = Number(val);
+                return Number.isFinite(num) && num > -100;
+            }
+
+            function flashCards() {
+                document.querySelectorAll('.card').forEach((card) => {
+                    card.classList.remove('data-updated');
+                    void card.offsetWidth;
+                    card.classList.add('data-updated');
+                });
+            }
+
+            function renderBanner(variant, heading, subtitle, tagLabel, stateKey) {
+                banner.className = `notif-bar state-${variant} interactive-tap`;
+                title.textContent = heading;
+                desc.textContent = subtitle;
+                tag.textContent = tagLabel;
+
+                if (variant === 'green') {
+                    icon.innerHTML = `
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>`;
+                    grid.classList.remove("device-offline");
+                } else if (variant === 'warn') {
+                    icon.innerHTML = `
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>`;
+                    grid.classList.remove("device-offline");
+                } else {
+                    icon.innerHTML = `
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#991b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+                        </svg>`;
+                    grid.classList.add("device-offline");
+                }
+
+                if (lastSensorToastKey !== stateKey) {
+                    lastSensorToastKey = stateKey;
+                    showToast('SENSOR', variant, heading, subtitle);
+                    if (variant === 'warn') {
+                        playAlarmSound('sensor-alert');
+                    }
+                }
+            }
+
+            function setSingleCardOffline(idPrefix, badgeId) {
+                const circle = document.getElementById(`circle-${idPrefix}`);
+                const textVal = document.getElementById(`val-${idPrefix}`);
+                const badgeEl = document.getElementById(badgeId);
+
+                if (circle) {
+                    circle.setAttribute('stroke-dasharray', '0, 100');
+                    circle.style.stroke = '';
+                }
+                if (textVal) textVal.textContent = '--';
+                if (badgeEl) {
+                    badgeEl.textContent = 'Tidak Terbaca';
+                    badgeEl.className = 'status-badge status-offline';
+                }
+            }
+
+            function updateGauge(idPrefix, value, min, max, alertColor = null, displayOverride = null) {
+                let percentage = ((value - min) / (max - min)) * 100;
+                percentage = Math.min(100, Math.max(0, percentage));
+
+                const circle = document.getElementById(`circle-${idPrefix}`);
+                const textVal = document.getElementById(`val-${idPrefix}`);
+
+                if (circle && textVal) {
+                    circle.setAttribute('stroke-dasharray', `${percentage.toFixed(1)}, 100`);
+                    circle.style.stroke = alertColor ? alertColor : "";
+                    textVal.textContent = displayOverride !== null
+                        ? displayOverride
+                        : (Number.isInteger(value) ? value : value.toFixed(1));
+                }
+            }
+
+            function markAllSensorsUnreadable(reasonText) {
+                readings = { Suhu: null, Kelembapan: null, Gas: null, Jarak: null };
+                setSingleCardOffline('temp', 'status-temp');
+                setSingleCardOffline('hum', 'status-hum');
+                setSingleCardOffline('gas', 'status-gas');
+                setSingleCardOffline('dist', 'status-dist');
+
+                if (actServoState) {
+                    actServoState.textContent = 'STANDBY • Posisi Lurus (90°)';
+                    actServoState.className = 'actuator-state';
+                }
+                if (actBuzzerState) {
+                    actBuzzerState.textContent = 'STANDBY • Menunggu Data';
+                    actBuzzerState.className = 'actuator-state';
+                }
+
+                renderBanner(
+                    'red',
+                    'Sensor Tidak Terbaca',
+                    reasonText || 'Tidak ada data nilai sensor yang masuk dari jalur telemetri.',
+                    'TIDAK TERBACA',
+                    'all-unreadable'
+                );
+            }
+
+            let renderScheduled = false;
+            function scheduleProcessSensorReadings() {
+                if (renderScheduled) return;
+                renderScheduled = true;
+                requestAnimationFrame(() => {
+                    renderScheduled = false;
+                    processSensorReadings();
+                });
+            }
+
+            function processSensorReadings() {
+                flashCards();
+
+                const missing = [];
+                if (!isValidReading(readings.Suhu)) {
+                    missing.push('Suhu (DHT22)');
+                    setSingleCardOffline('temp', 'status-temp');
+                }
+                if (!isValidReading(readings.Kelembapan)) {
+                    missing.push('Kelembapan (DHT22)');
+                    setSingleCardOffline('hum', 'status-hum');
+                }
+                if (!isValidReading(readings.Gas)) {
+                    missing.push('Gas/Asap (MQ-2)');
+                    setSingleCardOffline('gas', 'status-gas');
+                }
+
+                const detections = [];
+
+                // 1. Suhu (DHT22)
+                if (isValidReading(readings.Suhu)) {
+                    const suhu = Number(readings.Suhu);
+                    const overheat = suhu > SUHU_THRESHOLD_VAL;
+                    updateGauge('temp', suhu, 0, 50, overheat ? "#dc2626" : null);
+                    const badge = document.getElementById('status-temp');
+                    badge.textContent = overheat ? "Overheat! (>40°C)" : "Suhu Aman";
+                    badge.className = overheat ? "status-badge status-danger" : "status-badge";
+                    if (overheat) detections.push(`Suhu Tinggi (${suhu}°C)`);
+                }
+
+                // 2. Kelembapan (DHT22)
+                if (isValidReading(readings.Kelembapan)) {
+                    const hum = Number(readings.Kelembapan);
+                    const humDanger = hum > HUMIDITY_HIGH_VAL;
+                    updateGauge('hum', hum, 0, 100, humDanger ? "#d97706" : null);
+                    const badge = document.getElementById('status-hum');
+                    if (humDanger) {
+                        badge.textContent = "Lembap (>80%)";
+                        badge.className = "status-badge status-warning";
+                        detections.push(`Kelembapan Tinggi (${hum}%)`);
+                    } else if (hum < 30) {
+                        badge.textContent = "Udara Kering";
+                        badge.className = "status-badge";
+                    } else {
+                        badge.textContent = "Normal";
+                        badge.className = "status-badge";
+                    }
+                }
+
+                // 3. Gas / Asap (MQ-2)
+                if (isValidReading(readings.Gas)) {
+                    const gas = Number(readings.Gas);
+                    const gasDanger = gas > GAS_THRESHOLD_VAL;
+                    updateGauge('gas', gas, 0, 4095, gasDanger ? "#dc2626" : null);
+                    const badge = document.getElementById('status-gas');
+                    badge.textContent = gasDanger ? "Bahaya Gas!" : "Udara Bersih";
+                    badge.className = gasDanger ? "status-badge status-danger" : "status-badge";
+                    if (gasDanger) detections.push(`Gas/Asap Terdeteksi (${gas} ADC)`);
+                }
+
+                // 4. Jarak Rintangan (HC-SR04)
+                if (readings.Jarak === null || readings.Jarak === undefined || readings.Jarak === "") {
+                    setSingleCardOffline('dist', 'status-dist');
+                } else if (Number(readings.Jarak) === -999) {
+                    updateGauge('dist', 200, 0, 200, null, ">5m");
+                    const badge = document.getElementById('status-dist');
+                    badge.textContent = "Aman (>5m)";
+                    badge.className = "status-badge";
+                    if (actServoState) {
+                        actServoState.textContent = 'LURUS DEPAN • Sudut 90°';
+                        actServoState.className = 'actuator-state';
+                    }
+                } else if (isValidReading(readings.Jarak)) {
+                    const jarak = Number(readings.Jarak);
+                    const distDanger = (jarak > 0 && jarak <= OBSTACLE_THRESHOLD_CM);
+                    updateGauge('dist', jarak, 0, 200, distDanger ? "#dc2626" : null);
+                    const badge = document.getElementById('status-dist');
+                    badge.textContent = distDanger ? `Menghindar! (≤${OBSTACLE_THRESHOLD_CM}cm)` : "Jalan Aman";
+                    badge.className = distDanger ? "status-badge status-danger" : "status-badge";
+
+                    if (actServoState) {
+                        if (distDanger) {
+                            actServoState.textContent = 'SCAN / BELOK • Sudut 20°–160°';
+                            actServoState.className = 'actuator-state warn';
+                        } else {
+                            actServoState.textContent = 'LURUS DEPAN • Sudut 90°';
+                            actServoState.className = 'actuator-state';
+                        }
+                    }
+                } else {
+                    setSingleCardOffline('dist', 'status-dist');
+                }
+
+                if (actBuzzerState) {
+                    if (detections.length > 0) {
+                        actBuzzerState.textContent = 'ALARM AKTIF • Buzzer & WA';
+                        actBuzzerState.className = 'actuator-state danger';
+                    } else {
+                        actBuzzerState.textContent = 'STANDBY • Kondisi Aman';
+                        actBuzzerState.className = 'actuator-state';
+                    }
+                }
+
+                if (missing.length > 0) {
+                    renderBanner(
+                        'red',
+                        'Sensor Tidak Terbaca',
+                        `Sensor gagal terbaca pada: ${missing.join(', ')}.`,
+                        'TIDAK TERBACA',
+                        'missing-' + missing.join(',')
+                    );
+                } else if (detections.length > 0) {
+                    renderBanner(
+                        'warn',
+                        `Peringatan Robot: ${detections.map(d => d.split(' (')[0]).join(', ')}`,
+                        `Buzzer & Alert WA aktif • ${detections.join(' • ')}.`,
+                        'ALARM AKTIF',
+                        'detected-' + detections.map(d => d.split(' (')[0]).join(',')
+                    );
+                } else {
+                    renderBanner(
+                        'green',
+                        'Sensor Terbaca Normal',
+                        'Sensor DHT22 (Suhu ≤40°C, Kelembapan ≤80%) dan MQ-2 (Gas ≤2000) dalam batas aman.',
+                        'SENSOR TERBACA',
+                        'readable-ok'
+                    );
+                }
+            }
+
+            function resetStaleTimer(ms = SENSOR_STALE_MS) {
+                clearTimeout(staleTimer);
+                staleTimer = setTimeout(() => {
+                    if (!isSimulationActive) {
+                        markAllSensorsUnreadable("Tidak ada pembaruan nilai sensor dari perangkat.");
+                    }
+                }, ms);
+            }
+
+            const sensorStream = new EventSource(`${FIREBASE_URL}${SENSOR_PATH}?auth=${FIREBASE_AUTH}`);
+            sensorStream.onopen = () => {
+                if (!isSimulationActive) resetStaleTimer(INITIAL_CHECK_MS);
+            };
+            sensorStream.onerror = () => {
+                if (!isSimulationActive) {
+                    markAllSensorsUnreadable("Koneksi jalur data sensor terputus.");
+                }
+            };
+
+            const onSensorPacket = (event) => {
+                if (isSimulationActive || !event.data) return;
+                try {
+                    const payload = JSON.parse(event.data);
+                    if (!payload) return;
+
+                    if (payload.path === "/" && initialSnapshot === undefined) {
+                        initialSnapshot = JSON.stringify(payload.data);
+                        if (payload.data && typeof payload.data === "object") {
+                            readings = {
+                                Suhu: payload.data.Suhu ?? null,
+                                Kelembapan: payload.data.Kelembapan ?? null,
+                                Gas: payload.data.Gas ?? null,
+                                Jarak: payload.data.Jarak ?? null
+                            };
+                        }
+                        resetStaleTimer(INITIAL_CHECK_MS);
+                        return;
+                    }
+
+                    if (payload.path === "/" && typeof payload.data === "object" && payload.data !== null) {
+                        const snap = JSON.stringify(payload.data);
+                        if (snap === initialSnapshot) return;
+                        initialSnapshot = snap;
+                        readings = {
+                            Suhu: payload.data.Suhu ?? readings.Suhu,
+                            Kelembapan: payload.data.Kelembapan ?? readings.Kelembapan,
+                            Gas: payload.data.Gas ?? readings.Gas,
+                            Jarak: payload.data.Jarak ?? readings.Jarak
+                        };
+                    } else {
+                        const key = payload.path.replace(/^\//, "");
+                        if (key in readings) {
+                            readings[key] = payload.data;
+                        }
+                    }
+
+                    lastUpdateText.textContent = `Update Data: ${formatTime24(new Date())}`;
+                    scheduleProcessSensorReadings();
+                    resetStaleTimer(SENSOR_STALE_MS);
+                } catch (err) {
+                    console.error("Error parsing data sensor:", err);
+                }
+            };
+
+            sensorStream.addEventListener('put', onSensorPacket);
+            sensorStream.addEventListener('patch', onSensorPacket);
+
+            window.addEventListener('beforeunload', () => {
+                sensorStream.close();
+            });
+
+            return {
+                injectSimulatedData(data) {
+                    clearTimeout(staleTimer);
+                    readings = { ...data };
+                    lastUpdateText.textContent = `Update Data: ${formatTime24(new Date())}`;
+                    processSensorReadings();
+                },
+                setSimulatedOffline() {
+                    clearTimeout(staleTimer);
+                    markAllSensorsUnreadable("Mode simulasi dimatikan. Menunggu pembacaan sensor nyata...");
+                }
+            };
+        })();
+
+        // ==========================================
+        // SAKLAR ON/OFF DRIVER MOTOR GEARBOX (SINKRON REAL-TIME DENGAN /Motor & /MotorStatus)
+        // ==========================================
+        const MotorControlController = (() => {
+            const motorToggle = document.getElementById('motor-toggle');
+            const motorConnection = document.getElementById('motor-connection');
+            const motorCommandStatus = document.getElementById('motor-command-status');
+            const motorStatusPill = document.getElementById('motor-status-pill');
+            const motorEspAck = document.getElementById('motor-esp-ack');
+            const sidebarMotorState = document.getElementById('sidebar-motor-state');
+            const actMotorState = document.getElementById('act-motor-state');
+
+            let motorStop = false;
+
+            function renderMotorPill(isOn) {
+                motorStatusPill.textContent = isOn ? '● MENYALA' : '● MATI';
+                motorStatusPill.className = 'motor-status-pill ' + (isOn ? 'on' : 'off');
+                if (sidebarMotorState) {
+                    sidebarMotorState.textContent = isOn ? 'MENYALA' : 'MATI';
+                    sidebarMotorState.style.color = isOn ? '#15803d' : '#b91c1c';
+                }
+                if (actMotorState) {
+                    actMotorState.textContent = isOn ? 'AKTIF • Duty-Cycle 100%' : 'TERKUNCI MATI • Stop Latch';
+                    actMotorState.className = isOn ? 'actuator-state' : 'actuator-state danger';
+                }
+            }
+
+            function setMotorState(connected, msg) {
+                motorConnection.textContent = msg;
+                motorConnection.classList.toggle('error', !connected);
+            }
+
+            function applyMotorStopValue(stopVal, sourceLabel = "Firebase") {
+                motorStop = Boolean(stopVal);
+                motorToggle.checked = !motorStop;
+                renderMotorPill(!motorStop);
+                setMotorState(true, 'FIREBASE REAL-TIME');
+                motorCommandStatus.textContent = motorStop
+                    ? `Driver motor dalam keadaan MATI (${sourceLabel})`
+                    : `Driver motor sedang MENYALA (${sourceLabel})`;
+            }
+
+            async function motorWrite(data) {
+                motorCommandStatus.textContent = 'Mengirim perintah ke ESP32...';
+                try {
+                    const r = await fetch(`${FIREBASE_URL}${MOTOR_PATH}?auth=${encodeURIComponent(FIREBASE_AUTH)}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    setMotorState(true, 'FIREBASE REAL-TIME');
+                    motorCommandStatus.textContent = data.Stop
+                        ? 'Perintah MATI terkirim ke /Motor'
+                        : 'Perintah NYALA terkirim ke /Motor';
+                } catch (e) {
+                    setMotorState(false, 'GAGAL TERKIRIM');
+                    motorCommandStatus.textContent = 'Gagal mengirim. Periksa koneksi Firebase/token.';
+                    console.error(e);
+                }
+            }
+
+            const motorStream = new EventSource(`${FIREBASE_URL}${MOTOR_PATH}?auth=${FIREBASE_AUTH}`);
+            const onMotorPacket = (event) => {
+                if (!event.data) return;
+                try {
+                    const payload = JSON.parse(event.data);
+                    if (!payload) return;
+
+                    if (payload.path === "/") {
+                        const stopVal = (payload.data && typeof payload.data === "object" && typeof payload.data.Stop === "boolean")
+                            ? payload.data.Stop
+                            : false;
+                        applyMotorStopValue(stopVal, "Sinkron /Motor");
+                    } else if (payload.path === "/Stop" && typeof payload.data === "boolean") {
+                        applyMotorStopValue(payload.data, "Sinkron /Motor");
+                    }
+                } catch (err) {
+                    console.error("Error parsing /Motor stream:", err);
+                }
+            };
+            motorStream.addEventListener('put', onMotorPacket);
+            motorStream.addEventListener('patch', onMotorPacket);
+            motorStream.onerror = () => setMotorState(false, 'STREAM TERPUTUS');
+
+            const motorAckStream = new EventSource(`${FIREBASE_URL}${MOTOR_STATUS_PATH}?auth=${FIREBASE_AUTH}`);
+            const onMotorAckPacket = (event) => {
+                if (!event.data) return;
+                try {
+                    const payload = JSON.parse(event.data);
+                    if (!payload || !payload.data) return;
+                    const d = payload.data;
+                    if (typeof d === "object") {
+                        const speed = d.SpeedPercent ?? 100;
+                        const stopped = Boolean(d.Stop);
+                        motorEspAck.textContent = stopped
+                            ? `Konfirmasi ESP32: STOP AKTIF (Duty-Cycle ${speed}%)`
+                            : `Konfirmasi ESP32: JALAN OTOMATIS (Duty-Cycle ${speed}%)`;
+                    }
+                } catch (err) {
+                    console.error("Error parsing /MotorStatus stream:", err);
+                }
+            };
+            motorAckStream.addEventListener('put', onMotorAckPacket);
+            motorAckStream.addEventListener('patch', onMotorAckPacket);
+
+            motorToggle.addEventListener('change', () => {
+                const nyala = motorToggle.checked;
+                motorStop = !nyala;
+                renderMotorPill(nyala);
+                motorWrite({ Stop: !nyala });
+            });
+
+            window.addEventListener('beforeunload', () => {
+                motorStream.close();
+                motorAckStream.close();
+            });
+        })();
+
+        // ==========================================
+        // MODE SIMULASI (MENGUJI THRESHOLD ARDUINO)
+        // ==========================================
+        function toggleSimulation() {
+            const btn = document.getElementById('sim-toggle');
+            if (isSimulationActive) {
+                isSimulationActive = false;
+                clearInterval(simTimer);
+                simTimer = null;
+                btn.textContent = "Mode Simulasi: Off";
+                btn.classList.remove("active");
+
+                EspConnectionController.setSimulatedState(false);
+                SensorMonitorController.setSimulatedOffline();
+            } else {
+                isSimulationActive = true;
+                btn.textContent = "Mode Simulasi: On";
+                btn.classList.add("active");
+
+                EspConnectionController.setSimulatedState(true);
+
+                const runStep = () => {
+                    SensorMonitorController.injectSimulatedData({
+                        Suhu: +(28 + Math.random() * 14).toFixed(1),
+                        Kelembapan: Math.floor(55 + Math.random() * 30),
+                        Gas: Math.floor(420 + Math.random() * 1850),
+                        Jarak: Math.floor(15 + Math.random() * 130)
+                    });
+                };
+                runStep();
+                simTimer = setInterval(runStep, 2500);
+            }
+        }
+    </script>
+</body>
+</html>
