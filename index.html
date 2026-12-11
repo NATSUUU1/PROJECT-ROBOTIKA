@@ -34,7 +34,6 @@
         }
 
         body {
-            /* Gradien langit pagi menembus kanopi hutan */
             background: linear-gradient(
                 180deg,
                 #e4f5ea 0%,
@@ -112,7 +111,6 @@
             100% { transform: skewX(3deg) translateX(-24px); opacity: 0.95; }
         }
 
-        /* Lapisan Kabut Pagi Hutan */
         .forest-mist {
             position: absolute;
             bottom: 14%;
@@ -137,7 +135,6 @@
             100% { transform: translateX(4%) scaleY(1.08); }
         }
 
-        /* Lapisan SVG Pemandangan Hutan */
         .forest-scene-svg {
             position: absolute;
             bottom: 0;
@@ -177,7 +174,6 @@
             100% { transform: skewX(0.6deg); }
         }
 
-        /* Sulur & Dedaunan Kanopi Atas */
         .canopy-top-left {
             position: absolute;
             top: -18px;
@@ -203,7 +199,6 @@
             100% { transform: rotate(2.5deg) scale(1.03); }
         }
 
-        /* Partikel Kunang-Kunang & Embun Hutan */
         .forest-particles span {
             position: fixed;
             bottom: -20px;
@@ -307,7 +302,6 @@
             text-transform: uppercase;
         }
 
-        /* Jam Real-Time Pill */
         .realtime-clock-pill {
             display: inline-flex;
             align-items: center;
@@ -694,7 +688,6 @@
             }
         }
 
-        /* Kilauan cahaya menyapu kartu saat di-hover */
         .card::before {
             content: '';
             position: absolute;
@@ -729,7 +722,6 @@
             transform: scale(0.965);
         }
 
-        /* Denyut saat data baru masuk dari Firebase */
         .card.data-updated {
             animation: cardDataFlash 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -740,7 +732,6 @@
             100% { box-shadow: 0 16px 38px rgba(13, 40, 24, 0.16); }
         }
 
-        /* Gelombang Ripple Saat Kartu/Tombol Dipencet */
         .click-ripple {
             position: absolute;
             border-radius: 50%;
@@ -832,7 +823,6 @@
             background: rgba(45, 106, 79, 0.18);
         }
 
-        /* Indikator Melingkar (SVG) */
         .gauge-wrapper {
             position: relative;
             margin: 6px auto 8px;
@@ -934,9 +924,8 @@
             100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
         }
 
-
         /* =========================================================
-           PANEL KONTROL KECEPATAN DUA MOTOR L298N
+           PANEL SAKLAR DRIVER MOTOR L298N
            ========================================================= */
         .motor-panel {
             width: 100%;
@@ -1005,69 +994,11 @@
 
         .motor-connection.error::before { background: #ef4444; }
 
-        .motor-controls-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-
         .motor-control-card {
             padding: 19px;
             border-radius: 18px;
             border: 1px solid rgba(45, 106, 79, 0.16);
             background: linear-gradient(145deg, rgba(236, 253, 245, 0.92), rgba(255, 255, 255, 0.96));
-        }
-
-        .motor-control-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .motor-name {
-            color: var(--leaf-deep);
-            font-weight: 800;
-            font-size: 0.95rem;
-        }
-
-        .motor-value {
-            color: var(--leaf-main);
-            font-size: 1rem;
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .motor-range {
-            width: 100%;
-            accent-color: var(--leaf-main);
-            cursor: pointer;
-            margin: 5px 0 12px;
-        }
-
-        .motor-scale {
-            display: flex;
-            justify-content: space-between;
-            color: var(--text-muted);
-            font-size: 0.7rem;
-            font-weight: 700;
-        }
-
-        .motor-bar-track {
-            height: 8px;
-            margin-top: 13px;
-            overflow: hidden;
-            border-radius: 999px;
-            background: rgba(45, 106, 79, 0.12);
-        }
-
-        .motor-bar-fill {
-            width: 0%;
-            height: 100%;
-            border-radius: inherit;
-            background: linear-gradient(90deg, #74c69d, #2d6a4f);
-            transition: width 0.12s ease;
         }
 
         .motor-actions {
@@ -1079,28 +1010,20 @@
             margin-top: 18px;
         }
 
-        .motor-stop-button {
-            border: 0;
-            border-radius: 12px;
-            padding: 11px 18px;
-            background: #b91c1c;
-            color: #fff;
-            font: inherit;
-            font-size: 0.82rem;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 5px 14px rgba(185, 28, 28, 0.18);
-            transition: transform 0.18s ease, background 0.18s ease;
-        }
-
-        .motor-stop-button:hover { background: #991b1b; transform: translateY(-1px); }
-        .motor-stop-button:active { transform: scale(0.97); }
-
         .motor-command-status {
             color: var(--text-muted);
             font-size: 0.78rem;
             font-weight: 700;
             min-height: 20px;
+        }
+
+        .motor-esp-ack {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--leaf-main);
+            background: rgba(45, 106, 79, 0.09);
+            padding: 4px 11px;
+            border-radius: 999px;
         }
 
         .motor-toggle-row {
@@ -1201,11 +1124,9 @@
         }
 
         @media (max-width: 650px) {
-            .motor-controls-grid { grid-template-columns: 1fr; }
             .motor-panel { padding: 18px; }
             .motor-control-card { padding: 16px; }
         }
-
     </style>
 </head>
 <body>
@@ -1246,12 +1167,10 @@
             <path d="M254 40 C266 96, 260 152, 236 198 C232 146, 236 94, 254 40 Z" fill="#40916c"/>
         </svg>
 
-        <!-- Kabut Pagi Tengah -->
         <div class="forest-mist"></div>
 
         <!-- Pemandangan Siluet Hutan & Pepohonan Bertingkat -->
         <svg class="forest-scene-svg" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice">
-            <!-- LAYER 1: Perbukitan & Hutan Kabut Jauh -->
             <g class="forest-layer-far" opacity="0.48">
                 <path d="M0 320 Q180 230 390 295 T810 270 T1210 290 T1440 250 L1440 560 L0 560 Z" fill="#74b494"/>
                 <polygon points="70,310 92,235 114,310" fill="#63a685"/>
@@ -1265,44 +1184,34 @@
                 <polygon points="1310,275 1338,192 1366,275" fill="#63a685"/>
             </g>
 
-            <!-- LAYER 2: Barisan Hutan Tengah (Pohon Pinus & Rimbun) -->
             <g class="forest-layer-mid" opacity="0.72">
                 <path d="M0 385 Q240 330 490 375 T980 355 T1440 370 L1440 560 L0 560 Z" fill="#3b7a5e"/>
-
                 <g fill="#357257">
                     <polygon points="45,395 85,250 125,395"/>
                     <polygon points="55,345 85,215 115,345"/>
                     <polygon points="64,295 85,185 106,295"/>
-
                     <polygon points="155,405 198,245 241,405"/>
                     <polygon points="166,350 198,205 230,350"/>
                     <polygon points="176,295 198,172 220,295"/>
-
                     <polygon points="315,390 352,265 389,390"/>
                     <polygon points="325,340 352,225 379,340"/>
-
                     <circle cx="470" cy="335" r="46"/>
                     <circle cx="512" cy="322" r="54"/>
                     <circle cx="555" cy="340" r="42"/>
-
                     <polygon points="660,395 698,255 736,395"/>
                     <polygon points="670,342 698,212 726,342"/>
-
                     <circle cx="835" cy="330" r="50"/>
                     <circle cx="882" cy="318" r="58"/>
                     <circle cx="925" cy="336" r="45"/>
-
                     <polygon points="1035,390 1078,240 1121,390"/>
                     <polygon points="1048,335 1078,198 1108,335"/>
                     <polygon points="1058,282 1078,165 1098,282"/>
-
                     <polygon points="1220,395 1265,248 1310,395"/>
                     <polygon points="1232,340 1265,205 1298,340"/>
                     <polygon points="1244,285 1265,170 1286,285"/>
                 </g>
             </g>
 
-            <!-- LAYER 3: Siluet Hutan Depan, Batang Pohon & Semak Pakis -->
             <g class="forest-layer-front">
                 <path d="M0 455 Q210 415 440 450 T940 438 T1440 448 L1440 560 L0 560 Z" fill="#1f513b"/>
                 <path d="M0 495 Q320 465 680 498 T1440 485 L1440 560 L0 560 Z" fill="#163c2b"/>
@@ -1344,7 +1253,6 @@
             </g>
         </svg>
 
-        <!-- Kabut Bawah Menyatu dengan Dasar Hutan -->
         <div class="forest-mist mist-lower"></div>
     </div>
 
@@ -1406,7 +1314,7 @@
                     <div class="banner-text">
                         <span class="banner-category">Modul 1 • Status Perangkat ESP32</span>
                         <h4 id="esp-banner-title">Memeriksa Koneksi ESP32...</h4>
-                        <p id="esp-banner-desc">Menunggu sinyal heartbeat dari mikrokontroler ESP32 saat dicolokkan.</p>
+                        <p id="esp-banner-desc">Menunggu sinyal heartbeat dari mikrokontroler ESP32 (interval 5 detik).</p>
                     </div>
                 </div>
                 <div id="esp-banner-tag" class="banner-right-tag">MENGECEK</div>
@@ -1550,29 +1458,38 @@
                     </svg>
                 </div>
 
-                <div class="scale-range">Batas Menghindar: ≤ 15 cm</div>
+                <div class="scale-range">Batas Menghindar: ≤ 35 cm</div>
                 <div id="status-dist" class="status-badge status-offline">Tidak Terbaca</div>
             </section>
         </main>
 
         <!-- PANEL ON/OFF DRIVER MOTOR GEARBOX -->
         <section class="motor-panel" aria-labelledby="motor-panel-title">
-            <div class="motor-panel-heading"><div><h2 id="motor-panel-title">Saklar Driver Motor</h2><p>Nyalakan atau matikan driver motor gearbox dari jarak jauh.</p></div><span id="motor-connection" class="motor-connection">MENYIAPKAN KONTROL</span></div>
+            <div class="motor-panel-heading">
+                <div>
+                    <h2 id="motor-panel-title">Saklar Driver Motor</h2>
+                    <p>Nyalakan atau matikan driver motor gearbox dari jarak jauh (sinkron real-time).</p>
+                </div>
+                <span id="motor-connection" class="motor-connection">MENYIAPKAN KONTROL</span>
+            </div>
             <div class="motor-control-card">
                 <div class="motor-toggle-row">
                     <div>
                         <div class="motor-toggle-label">Driver Motor Gearbox</div>
-                        <p class="motor-toggle-sub">ON = robot jalan otomatis &amp; menghindari halangan sendiri. OFF = motor dikunci diam.</p>
-                        <span id="motor-status-pill" class="motor-status-pill off">● MATI</span>
+                        <p class="motor-toggle-sub">ON = robot jalan otomatis &amp; menghindari halangan sendiri (≤ 35 cm). OFF = motor dikunci diam.</p>
+                        <span id="motor-status-pill" class="motor-status-pill on">● MENYALA</span>
                     </div>
                     <label class="motor-switch">
-                        <input type="checkbox" id="motor-toggle">
+                        <input type="checkbox" id="motor-toggle" checked>
                         <span class="motor-switch-track"></span>
                     </label>
                 </div>
             </div>
-            <div class="motor-actions"><span id="motor-command-status" class="motor-command-status" role="status">Menunggu Firebase...</span></div>
-            <p class="motor-note">Saat ON, motor berjalan penuh (tanpa pengaturan kecepatan/PWM) dan otomatis mundur-belok sendiri lewat ultrasonic ketika mendeteksi tembok/halangan. Saat OFF, kedua motor benar-benar berhenti sampai dinyalakan lagi di sini.</p>
+            <div class="motor-actions">
+                <span id="motor-command-status" class="motor-command-status" role="status">Menghubungkan stream kontrol motor...</span>
+                <span id="motor-esp-ack" class="motor-esp-ack">Konfirmasi ESP32: Menunggu /MotorStatus</span>
+            </div>
+            <p class="motor-note">Saat ON, motor berjalan dengan software duty-cycle 100% (tanpa PWM/LEDC agar timer servo MG90S tetap bebas) dan otomatis memindai 5 sudut (20°–160°) ketika mendeteksi rintangan ≤ 35 cm.</p>
         </section>
     </div>
 
@@ -1585,12 +1502,13 @@
         const SENSOR_PATH = "/Sensor.json";
         const ESP_STATUS_PATH = "/ESP32_Status.json";
         const MOTOR_PATH = "/Motor.json";
+        const MOTOR_STATUS_PATH = "/MotorStatus.json";
 
         // Threshold identik dengan konstanta di sketch ESP32 Arduino IDE
         const SUHU_THRESHOLD_VAL = 40.0;   // const float SUHU_THRESHOLD = 40.0;
         const HUMIDITY_HIGH_VAL = 80.0;    // const float HUMIDITY_THRESHOLD = 80.0;
         const GAS_THRESHOLD_VAL = 2000;    // const int GAS_THRESHOLD = 2000;
-        const OBSTACLE_THRESHOLD_CM = 15;  // const int OBSTACLE_THRESHOLD_CM = 15;
+        const OBSTACLE_THRESHOLD_CM = 35;  // const int OBSTACLE_THRESHOLD_CM = 35;
 
         let isSimulationActive = false;
         let simTimer = null;
@@ -1857,10 +1775,11 @@
 
         // =========================================================================
         // MODUL A (TERPISAH): KONTROLER KONEKSI PERANGKAT ESP32
+        // Disesuaikan dengan HEARTBEAT_INTERVAL = 5000ms pada firmware ESP32
         // =========================================================================
         const EspConnectionController = (() => {
-            const INITIAL_CHECK_MS = 4500;
-            const OFFLINE_TIMEOUT_MS = 7000; // Heartbeat dikirim ESP32 tiap 1500ms
+            const INITIAL_CHECK_MS = 6500;
+            const OFFLINE_TIMEOUT_MS = 12000; // Heartbeat dikirim ESP32 tiap 5000ms
 
             let isConnected = null;
             let initialHeartbeat = undefined;
@@ -1885,7 +1804,7 @@
                     title.textContent = "ESP32 Terhubung & Menyala";
                     desc.textContent = isSimulationActive
                         ? "Mode simulasi aktif — perangkat ESP32 virtual terhubung ke dashboard."
-                        : "Perangkat ESP32 aktif mengirim heartbeat tiap 1,5 detik ke Firebase.";
+                        : "Perangkat ESP32 aktif mengirim heartbeat tiap 5 detik ke Firebase.";
                     tag.textContent = "ESP32: TERHUBUNG";
 
                     if (changed) {
@@ -1894,7 +1813,7 @@
                             'ESP32',
                             'green',
                             'ESP32 Terhubung & Menyala',
-                            'Perangkat ESP32 berhasil dicolokkan dan terhubung ke website.'
+                            'Perangkat ESP32 berhasil terhubung dan mengirim heartbeat ke Firebase.'
                         );
                     }
                 } else {
@@ -1927,7 +1846,7 @@
             }
 
             const statusStream = new EventSource(`${FIREBASE_URL}${ESP_STATUS_PATH}?auth=${FIREBASE_AUTH}`);
-            const ERROR_GRACE_MS = 3000;
+            const ERROR_GRACE_MS = 3500;
             let errorGraceTimer = null;
 
             statusStream.onopen = () => {
@@ -1992,8 +1911,8 @@
         // MODUL B (TERPISAH): KONTROLER PEMBACAAN NILAI SENSOR
         // =========================================================================
         const SensorMonitorController = (() => {
-            const INITIAL_CHECK_MS = 4500;
-            const SENSOR_STALE_MS = 7500;
+            const INITIAL_CHECK_MS = 6000;
+            const SENSOR_STALE_MS = 9000; // DHT22 = 3000ms, MQ-2 & HC-SR04 = 2000ms
 
             let readings = { Suhu: null, Kelembapan: null, Gas: null, Jarak: null };
             let initialSnapshot = undefined;
@@ -2176,7 +2095,7 @@
                     if (gasDanger) detections.push(`Gas/Asap Terdeteksi (${gas} ADC)`);
                 }
 
-                // 4. Jarak Rintangan (HC-SR04) -> OBSTACLE_THRESHOLD_CM = 15, -999 = >5m (aman)
+                // 4. Jarak Rintangan (HC-SR04) -> OBSTACLE_THRESHOLD_CM = 35, -999 = >5m (aman)
                 if (readings.Jarak === null || readings.Jarak === undefined || readings.Jarak === "") {
                     setSingleCardOffline('dist', 'status-dist');
                 } else if (Number(readings.Jarak) === -999) {
@@ -2189,7 +2108,7 @@
                     const distDanger = (jarak > 0 && jarak <= OBSTACLE_THRESHOLD_CM);
                     updateGauge('dist', jarak, 0, 200, distDanger ? "#dc2626" : null);
                     const badge = document.getElementById('status-dist');
-                    badge.textContent = distDanger ? "Menghindar! (≤15cm)" : "Jalan Aman";
+                    badge.textContent = distDanger ? `Menghindar! (≤${OBSTACLE_THRESHOLD_CM}cm)` : "Jalan Aman";
                     badge.className = distDanger ? "status-badge status-danger" : "status-badge";
                 } else {
                     setSingleCardOffline('dist', 'status-dist');
@@ -2308,62 +2227,118 @@
         })();
 
         // ==========================================
-        // SAKLAR ON/OFF DRIVER MOTOR GEARBOX (tanpa PWM, sesuai firmware terbaru)
-        const motorToggle = document.getElementById('motor-toggle');
-        const motorConnection = document.getElementById('motor-connection');
-        const motorCommandStatus = document.getElementById('motor-command-status');
-        const motorStatusPill = document.getElementById('motor-status-pill');
-        let motorStop = true;
+        // SAKLAR ON/OFF DRIVER MOTOR GEARBOX (SINKRON REAL-TIME DENGAN /Motor & /MotorStatus)
+        // ==========================================
+        const MotorControlController = (() => {
+            const motorToggle = document.getElementById('motor-toggle');
+            const motorConnection = document.getElementById('motor-connection');
+            const motorCommandStatus = document.getElementById('motor-command-status');
+            const motorStatusPill = document.getElementById('motor-status-pill');
+            const motorEspAck = document.getElementById('motor-esp-ack');
 
-        function renderMotorPill(isOn){
-            motorStatusPill.textContent = isOn ? '● MENYALA' : '● MATI';
-            motorStatusPill.className = 'motor-status-pill ' + (isOn ? 'on' : 'off');
-        }
-        function setMotorState(connected, msg){ motorConnection.textContent = msg; motorConnection.classList.toggle('error', !connected); }
+            // Default firmware ESP32: bool motorStopLatch = false (motor aktif saat boot)
+            let motorStop = false;
 
-        async function motorWrite(data){
-            motorCommandStatus.textContent = 'Mengirim perintah...';
-            try {
-                const r = await fetch(`${FIREBASE_URL}/Motor.json?auth=${encodeURIComponent(FIREBASE_AUTH)}`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
-                });
-                if (!r.ok) throw new Error('HTTP ' + r.status);
-                setMotorState(true, 'FIREBASE SIAP');
-                motorCommandStatus.textContent = data.Stop ? 'Driver motor dimatikan' : 'Driver motor dinyalakan, robot jalan otomatis';
-            } catch (e) {
-                setMotorState(false, 'GAGAL TERKIRIM');
-                motorCommandStatus.textContent = 'Gagal mengirim. Periksa Firebase/token.';
-                console.error(e);
+            function renderMotorPill(isOn) {
+                motorStatusPill.textContent = isOn ? '● MENYALA' : '● MATI';
+                motorStatusPill.className = 'motor-status-pill ' + (isOn ? 'on' : 'off');
             }
-        }
 
-        async function loadMotorSettings(){
-            try {
-                const r = await fetch(`${FIREBASE_URL}/Motor.json?auth=${encodeURIComponent(FIREBASE_AUTH)}`, { cache: 'no-store' });
-                if (!r.ok) throw new Error('HTTP ' + r.status);
-                const d = await r.json();
-                motorStop = d ? (d.Stop !== false) : true;
+            function setMotorState(connected, msg) {
+                motorConnection.textContent = msg;
+                motorConnection.classList.toggle('error', !connected);
+            }
+
+            function applyMotorStopValue(stopVal, sourceLabel = "Firebase") {
+                motorStop = Boolean(stopVal);
                 motorToggle.checked = !motorStop;
                 renderMotorPill(!motorStop);
-                setMotorState(true, 'FIREBASE SIAP');
-                motorCommandStatus.textContent = motorStop ? 'Driver motor dalam keadaan MATI' : 'Driver motor sedang MENYALA';
-            } catch (e) {
-                setMotorState(false, 'FIREBASE GAGAL');
-                motorCommandStatus.textContent = 'Periksa koneksi Firebase';
+                setMotorState(true, 'FIREBASE REAL-TIME');
+                motorCommandStatus.textContent = motorStop
+                    ? `Driver motor dalam keadaan MATI (${sourceLabel})`
+                    : `Driver motor sedang MENYALA (${sourceLabel})`;
             }
-        }
 
-        motorToggle.addEventListener('change', () => {
-            const nyala = motorToggle.checked;
-            motorStop = !nyala;
-            renderMotorPill(nyala);
-            motorWrite({ Stop: !nyala });
-        });
+            async function motorWrite(data) {
+                motorCommandStatus.textContent = 'Mengirim perintah ke ESP32...';
+                try {
+                    const r = await fetch(`${FIREBASE_URL}${MOTOR_PATH}?auth=${encodeURIComponent(FIREBASE_AUTH)}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    setMotorState(true, 'FIREBASE REAL-TIME');
+                    motorCommandStatus.textContent = data.Stop
+                        ? 'Perintah MATI terkirim ke /Motor'
+                        : 'Perintah NYALA terkirim ke /Motor';
+                } catch (e) {
+                    setMotorState(false, 'GAGAL TERKIRIM');
+                    motorCommandStatus.textContent = 'Gagal mengirim. Periksa koneksi Firebase/token.';
+                    console.error(e);
+                }
+            }
 
-        loadMotorSettings();
+            // Stream /Motor.json agar saklar selalu sinkron antar tab/perangkat
+            const motorStream = new EventSource(`${FIREBASE_URL}${MOTOR_PATH}?auth=${FIREBASE_AUTH}`);
+            const onMotorPacket = (event) => {
+                if (!event.data) return;
+                try {
+                    const payload = JSON.parse(event.data);
+                    if (!payload) return;
 
+                    if (payload.path === "/") {
+                        const stopVal = (payload.data && typeof payload.data === "object" && typeof payload.data.Stop === "boolean")
+                            ? payload.data.Stop
+                            : false;
+                        applyMotorStopValue(stopVal, "Sinkron /Motor");
+                    } else if (payload.path === "/Stop" && typeof payload.data === "boolean") {
+                        applyMotorStopValue(payload.data, "Sinkron /Motor");
+                    }
+                } catch (err) {
+                    console.error("Error parsing /Motor stream:", err);
+                }
+            };
+            motorStream.addEventListener('put', onMotorPacket);
+            motorStream.addEventListener('patch', onMotorPacket);
+            motorStream.onerror = () => setMotorState(false, 'STREAM TERPUTUS');
+
+            // Stream /MotorStatus.json untuk membaca konfirmasi balik dari ESP32
+            const motorAckStream = new EventSource(`${FIREBASE_URL}${MOTOR_STATUS_PATH}?auth=${FIREBASE_AUTH}`);
+            const onMotorAckPacket = (event) => {
+                if (!event.data) return;
+                try {
+                    const payload = JSON.parse(event.data);
+                    if (!payload || !payload.data) return;
+                    const d = payload.data;
+                    if (typeof d === "object") {
+                        const speed = d.SpeedPercent ?? 100;
+                        const stopped = Boolean(d.Stop);
+                        motorEspAck.textContent = stopped
+                            ? `Konfirmasi ESP32: STOP AKTIF (Duty-Cycle ${speed}%)`
+                            : `Konfirmasi ESP32: JALAN OTOMATIS (Duty-Cycle ${speed}%)`;
+                    }
+                } catch (err) {
+                    console.error("Error parsing /MotorStatus stream:", err);
+                }
+            };
+            motorAckStream.addEventListener('put', onMotorAckPacket);
+            motorAckStream.addEventListener('patch', onMotorAckPacket);
+
+            motorToggle.addEventListener('change', () => {
+                const nyala = motorToggle.checked;
+                motorStop = !nyala;
+                renderMotorPill(nyala);
+                motorWrite({ Stop: !nyala });
+            });
+
+            window.addEventListener('beforeunload', () => {
+                motorStream.close();
+                motorAckStream.close();
+            });
+        })();
+
+        // ==========================================
         // MODE SIMULASI (MENGUJI THRESHOLD ARDUINO)
         // ==========================================
         function toggleSimulation() {
@@ -2389,7 +2364,7 @@
                         Suhu: +(28 + Math.random() * 14).toFixed(1),
                         Kelembapan: Math.floor(55 + Math.random() * 30),
                         Gas: Math.floor(420 + Math.random() * 1850),
-                        Jarak: Math.floor(8 + Math.random() * 140)
+                        Jarak: Math.floor(15 + Math.random() * 130)
                     });
                 };
                 runStep();
