@@ -27,6 +27,7 @@
             --danger-text: #b91c1c;
             --offline-bg: #e5e7eb;
             --offline-text: #4b5563;
+            --sidebar-width: 265px;
         }
 
         * {
@@ -47,10 +48,7 @@
             font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
             color: var(--text-dark);
             margin: 0;
-            padding: 28px 18px 56px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            padding: 0;
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
@@ -236,20 +234,255 @@
             100% { transform: translateY(-106vh) translateX(24px) scale(1.2); opacity: 0; }
         }
 
-        /* Konten Utama */
-        .main-wrapper {
+        /* =========================================================
+           STRUKTUR LAYOUT & SIDEBAR NAVIGASI
+           ========================================================= */
+        .app-layout {
             position: relative;
             z-index: 1;
+            display: flex;
+            min-height: 100vh;
             width: 100%;
-            max-width: 1100px;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-right: 1px solid rgba(45, 106, 79, 0.22);
+            box-shadow: 8px 0 32px rgba(13, 40, 24, 0.12);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 50;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 10px 20px;
+            border-bottom: 1px solid rgba(45, 106, 79, 0.14);
+            margin-bottom: 18px;
+        }
+
+        .sidebar-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--leaf-deep), var(--leaf-fresh));
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px rgba(27, 67, 50, 0.25);
+        }
+
+        .sidebar-brand-text h2 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--leaf-deep);
+            letter-spacing: -0.2px;
+        }
+
+        .sidebar-brand-text span {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--leaf-main);
+            margin-top: 2px;
+        }
+
+        .sidebar-menu-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            padding: 0 12px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 15px;
+            border-radius: 15px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-btn:hover {
+            background: rgba(64, 145, 108, 0.12);
+            color: var(--leaf-deep);
+            transform: translateX(3px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--leaf-deep), var(--leaf-main));
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(27, 67, 50, 0.24);
+        }
+
+        .nav-btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: rgba(45, 106, 79, 0.1);
+            color: var(--leaf-main);
+            flex-shrink: 0;
+            transition: all 0.22s ease;
+        }
+
+        .nav-btn.active .nav-btn-icon {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+
+        .nav-btn-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-btn-sub {
+            font-size: 0.7rem;
+            font-weight: 500;
+            opacity: 0.78;
+            margin-top: 1px;
+        }
+
+        /* Ringkasan status cepat di bagian bawah sidebar */
+        .sidebar-footer {
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(236, 253, 245, 0.85);
+            border: 1px solid rgba(45, 106, 79, 0.18);
+            font-size: 0.76rem;
+        }
+
+        .sidebar-status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .sidebar-status-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-status-label {
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .sidebar-status-val {
+            font-weight: 800;
+            color: var(--leaf-deep);
+        }
+
+        /* Tombol Hamburger Mobile */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 60;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            border: 1px solid rgba(45, 106, 79, 0.25);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            color: var(--leaf-deep);
+            place-items: center;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(13, 40, 24, 0.16);
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(16, 42, 30, 0.42);
+            backdrop-filter: blur(3px);
+            z-index: 45;
+        }
+
+        .sidebar-overlay.open {
+            display: block;
+        }
+
+        /* Konten Utama di Sebelah Kanan Sidebar */
+        .content-area {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 28px 22px 56px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .main-wrapper {
+            width: 100%;
+            max-width: 1060px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
+        /* Transisi Halaman Beranda & Dashboard */
+        .page-view {
+            display: none;
+            width: 100%;
+            animation: pageFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           HEADER UMUM
+           ========================================================= */
         .header {
             text-align: center;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
             width: 100%;
             animation: fadeSlideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
@@ -279,11 +512,6 @@
         .realtime-clock-pill:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 16px rgba(27, 67, 50, 0.14);
-        }
-
-        .brand-pill:active,
-        .realtime-clock-pill:active {
-            transform: scale(0.95);
         }
 
         .brand-pill {
@@ -330,7 +558,7 @@
         .header h1 {
             color: #102a1e;
             margin: 0 0 6px 0;
-            font-size: clamp(1.65rem, 3vw, 2.25rem);
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
             font-weight: 800;
             letter-spacing: -0.5px;
             text-shadow: 0 2px 12px rgba(255, 255, 255, 0.75);
@@ -362,7 +590,6 @@
             border-radius: 999px;
             font-weight: 600;
             font-variant-numeric: tabular-nums;
-            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
         .pill-btn {
@@ -411,7 +638,227 @@
         }
 
         /* =========================================================
-           2 BAR NOTIFIKASI TERPISAH (ESP32 & PEMBACAAN SENSOR)
+           HALAMAN 1: BERANDA (TUJUAN RC CAR & PENJELASAN SENSOR)
+           ========================================================= */
+        .hero-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 26px;
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #d8f3dc;
+            color: var(--leaf-deep);
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .hero-box h2 {
+            margin: 0 0 10px;
+            font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+            font-weight: 800;
+            color: var(--leaf-deep);
+        }
+
+        .hero-lead {
+            margin: 0 0 20px;
+            font-size: 0.94rem;
+            line-height: 1.65;
+            color: var(--text-dark);
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .goal-item {
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(236, 253, 245, 0.85);
+            border: 1px solid rgba(45, 106, 79, 0.16);
+        }
+
+        .goal-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--leaf-main);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            margin-bottom: 12px;
+        }
+
+        .goal-item h3 {
+            margin: 0 0 6px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--leaf-deep);
+        }
+
+        .goal-item p {
+            margin: 0;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+        }
+
+        .cta-dashboard-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 22px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, var(--leaf-deep), var(--leaf-main));
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(27, 67, 50, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cta-dashboard-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(27, 67, 50, 0.32);
+        }
+
+        .section-heading {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 8px 0 14px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #102a1e;
+            text-shadow: 0 1px 8px rgba(255, 255, 255, 0.7);
+        }
+
+        .section-heading span {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--leaf-deep);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--card-border);
+        }
+
+        .sensor-docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+
+        .doc-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(13, 40, 24, 0.2);
+        }
+
+        .doc-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .doc-card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .doc-card-title h3 {
+            margin: 0;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--leaf-deep);
+        }
+
+        .doc-pin-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(45, 106, 79, 0.12);
+            color: var(--leaf-main);
+            white-space: nowrap;
+        }
+
+        .doc-card p {
+            margin: 0 0 14px;
+            font-size: 0.86rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .doc-specs {
+            list-style: none;
+            padding: 12px 14px;
+            margin: 0;
+            border-radius: 14px;
+            background: rgba(236, 253, 245, 0.85);
+            border: 1px solid rgba(45, 106, 79, 0.14);
+            font-size: 0.79rem;
+            color: var(--text-muted);
+        }
+
+        .doc-specs li {
+            margin-bottom: 5px;
+        }
+
+        .doc-specs li:last-child {
+            margin-bottom: 0;
+        }
+
+        .doc-specs strong {
+            color: var(--leaf-deep);
+        }
+
+        /* =========================================================
+           HALAMAN 2: DASHBOARD (BANNER, SENSOR GAUGE & AKTUATOR)
            ========================================================= */
         .banners-stack {
             width: 100%;
@@ -435,7 +882,6 @@
             backdrop-filter: blur(14px);
             cursor: pointer;
             user-select: none;
-            animation: cardEntrance 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
             transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.35s ease,
                         background-color 0.35s ease,
@@ -443,16 +889,9 @@
             box-shadow: 0 10px 26px rgba(13, 40, 24, 0.12);
         }
 
-        .notif-bar:nth-child(1) { animation-delay: 0.06s; }
-        .notif-bar:nth-child(2) { animation-delay: 0.14s; }
-
         .notif-bar:hover {
             transform: translateY(-3px);
             box-shadow: 0 14px 30px rgba(13, 40, 24, 0.18);
-        }
-
-        .notif-bar:active {
-            transform: scale(0.988);
         }
 
         .notif-bar.state-checking {
@@ -493,11 +932,6 @@
             place-items: center;
             flex-shrink: 0;
             background: rgba(255, 255, 255, 0.86);
-            transition: transform 0.3s ease;
-        }
-
-        .notif-bar:hover .banner-icon {
-            transform: scale(1.08) rotate(-4deg);
         }
 
         .banner-text {
@@ -518,7 +952,6 @@
             margin: 0 0 2px 0;
             font-size: 0.98rem;
             font-weight: 800;
-            letter-spacing: -0.2px;
         }
 
         .banner-text p {
@@ -535,13 +968,10 @@
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.86);
             font-variant-numeric: tabular-nums;
-            letter-spacing: 0.3px;
             white-space: nowrap;
         }
 
-        /* =========================================================
-           POP-UP TOAST NOTIFICATION
-           ========================================================= */
+        /* POP-UP TOAST NOTIFICATION */
         .toast-container {
             position: fixed;
             top: 20px;
@@ -586,9 +1016,7 @@
             color: #991b1b;
         }
 
-        .toast-body {
-            flex: 1;
-        }
+        .toast-body { flex: 1; }
 
         .toast-badge {
             display: inline-block;
@@ -624,12 +1052,6 @@
             font-size: 1.15rem;
             line-height: 1;
             padding: 0 2px;
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-
-        .toast-close:hover {
-            opacity: 1;
-            transform: scale(1.2);
         }
 
         @keyframes slideInToast {
@@ -637,14 +1059,13 @@
             to   { opacity: 1; transform: translateX(0) scale(1); }
         }
 
-        /* =========================================================
-           GRID & KARTU SENSOR
-           ========================================================= */
+        /* GRID & KARTU SENSOR */
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+            gap: 20px;
             width: 100%;
+            margin-bottom: 26px;
             transition: opacity 0.35s ease;
         }
 
@@ -659,33 +1080,16 @@
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--card-border);
             border-radius: 24px;
-            padding: 22px 20px 24px;
+            padding: 22px 18px 24px;
             box-shadow: var(--card-shadow);
             text-align: center;
             overflow: hidden;
             cursor: pointer;
             user-select: none;
-            animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.3s ease,
                         border-color 0.3s ease,
                         opacity 0.3s ease;
-        }
-
-        .grid-container .card:nth-child(1) { animation-delay: 0.18s; }
-        .grid-container .card:nth-child(2) { animation-delay: 0.27s; }
-        .grid-container .card:nth-child(3) { animation-delay: 0.36s; }
-        .grid-container .card:nth-child(4) { animation-delay: 0.45s; }
-
-        @keyframes cardEntrance {
-            from {
-                opacity: 0;
-                transform: translateY(24px) scale(0.96);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
         }
 
         .card::before {
@@ -707,9 +1111,7 @@
             z-index: 2;
         }
 
-        .card:hover::before {
-            left: 145%;
-        }
+        .card:hover::before { left: 145%; }
 
         .card:hover {
             transform: translateY(-8px) scale(1.015);
@@ -718,9 +1120,7 @@
             opacity: 1 !important;
         }
 
-        .card:active {
-            transform: scale(0.965);
-        }
+        .card:active { transform: scale(0.965); }
 
         .card.data-updated {
             animation: cardDataFlash 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -743,10 +1143,7 @@
         }
 
         @keyframes rippleExpand {
-            to {
-                transform: scale(3.5);
-                opacity: 0;
-            }
+            to { transform: scale(3.5); opacity: 0; }
         }
 
         .card-leaf-watermark {
@@ -789,7 +1186,7 @@
             background: rgba(64, 145, 108, 0.14);
             color: var(--leaf-main);
             flex-shrink: 0;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease;
+            transition: transform 0.35s ease, background-color 0.3s ease, color 0.3s ease;
         }
 
         .card:hover .sensor-icon {
@@ -801,7 +1198,7 @@
         .card h3 {
             margin: 0;
             color: var(--leaf-deep);
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             font-weight: 700;
             line-height: 1.25;
         }
@@ -813,27 +1210,19 @@
             background: rgba(45, 106, 79, 0.1);
             padding: 3px 8px;
             border-radius: 8px;
-            letter-spacing: 0.3px;
             white-space: nowrap;
             flex-shrink: 0;
-            transition: transform 0.25s ease, background-color 0.25s ease;
-        }
-
-        .card:hover .sensor-chip {
-            background: rgba(45, 106, 79, 0.18);
         }
 
         .gauge-wrapper {
             position: relative;
             margin: 6px auto 8px;
-            width: 168px;
-            height: 168px;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            width: 162px;
+            height: 162px;
+            transition: transform 0.35s ease;
         }
 
-        .card:hover .gauge-wrapper {
-            transform: scale(1.04);
-        }
+        .card:hover .gauge-wrapper { transform: scale(1.04); }
 
         .circular-chart {
             display: block;
@@ -925,11 +1314,10 @@
         }
 
         /* =========================================================
-           PANEL SAKLAR DRIVER MOTOR L298N
+           PANEL MONITORING & KONTROL AKTUATOR
            ========================================================= */
         .motor-panel {
             width: 100%;
-            margin-top: 24px;
             padding: 24px;
             border-radius: 24px;
             background: rgba(255, 255, 255, 0.91);
@@ -937,7 +1325,6 @@
             box-shadow: var(--card-shadow);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .motor-panel-heading {
@@ -946,7 +1333,7 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .motor-panel-heading h2 {
@@ -999,6 +1386,61 @@
             border-radius: 18px;
             border: 1px solid rgba(45, 106, 79, 0.16);
             background: linear-gradient(145deg, rgba(236, 253, 245, 0.92), rgba(255, 255, 255, 0.96));
+            margin-bottom: 16px;
+        }
+
+        .actuator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .actuator-card {
+            padding: 15px 16px;
+            border-radius: 16px;
+            background: rgba(248, 252, 249, 0.95);
+            border: 1px solid rgba(45, 106, 79, 0.16);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .actuator-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .actuator-name {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--leaf-deep);
+        }
+
+        .actuator-pin {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(45, 106, 79, 0.1);
+            color: var(--text-muted);
+        }
+
+        .actuator-state {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--leaf-main);
+        }
+
+        .actuator-state.warn { color: #b45309; }
+        .actuator-state.danger { color: #b91c1c; }
+
+        .actuator-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.45;
         }
 
         .motor-actions {
@@ -1007,7 +1449,6 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            margin-top: 18px;
         }
 
         .motor-command-status {
@@ -1090,11 +1531,6 @@
             transform: translateX(28px);
         }
 
-        .motor-switch input:focus-visible + .motor-switch-track {
-            outline: 3px solid rgba(45, 106, 79, 0.4);
-            outline-offset: 2px;
-        }
-
         .motor-status-pill {
             display: inline-flex;
             align-items: center;
@@ -1123,8 +1559,30 @@
             line-height: 1.55;
         }
 
+        /* =========================================================
+           RESPONSIVE MOBILE (SIDEBAR JADI DRAWER)
+           ========================================================= */
+        @media (max-width: 860px) {
+            .mobile-menu-btn {
+                display: grid;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .content-area {
+                margin-left: 0;
+                padding: 68px 16px 48px;
+            }
+        }
+
         @media (max-width: 650px) {
-            .motor-panel { padding: 18px; }
+            .motor-panel, .hero-box { padding: 18px; }
             .motor-control-card { padding: 16px; }
         }
     </style>
@@ -1133,6 +1591,16 @@
 
     <!-- Container Pop-up Toast Notifikasi -->
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Tombol Hamburger Mobile -->
+    <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" onclick="toggleMobileSidebar()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+    </button>
+    <div id="sidebar-overlay" class="sidebar-overlay" onclick="closeMobileSidebar()"></div>
 
     <!-- Partikel Kunang-Kunang & Embun Hutan -->
     <div class="forest-particles" aria-hidden="true">
@@ -1147,7 +1615,6 @@
         <div class="sunbeam-glow"></div>
         <div class="forest-godrays"></div>
 
-        <!-- Kanopi & Sulur Daun Sudut Atas -->
         <svg class="canopy-top-left" viewBox="0 0 320 300" fill="none">
             <path d="M0 0 C95 35, 180 105, 250 225" stroke="#1b4332" stroke-width="5" stroke-linecap="round"/>
             <path d="M35 22 C95 5, 160 12, 210 35 C155 42, 95 44, 35 22 Z" fill="#2d6a4f"/>
@@ -1169,7 +1636,6 @@
 
         <div class="forest-mist"></div>
 
-        <!-- Pemandangan Siluet Hutan & Pepohonan Bertingkat -->
         <svg class="forest-scene-svg" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice">
             <g class="forest-layer-far" opacity="0.48">
                 <path d="M0 320 Q180 230 390 295 T810 270 T1210 290 T1440 250 L1440 560 L0 560 Z" fill="#74b494"/>
@@ -1256,244 +1722,546 @@
         <div class="forest-mist mist-lower"></div>
     </div>
 
-    <div class="main-wrapper">
-        <header class="header">
-            <div class="top-meta-bar">
-                <div class="brand-pill interactive-tap" data-sfx="tap">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                    </svg>
-                    <span>Forest Telemetry • ESP32</span>
-                </div>
-
-                <!-- Jam & Tanggal Real-Time -->
-                <div class="realtime-clock-pill interactive-tap" data-sfx="tap" title="Waktu Sistem Real-Time">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="12 6 12 12 16 14"/>
-                    </svg>
-                    <span id="live-date">-- --- ----</span>
-                    <span class="clock-divider">|</span>
-                    <span id="live-clock">00:00:00</span>
-                </div>
-            </div>
-
-            <h1>Dashboard RC Car</h1>
-            <p>Pemantauan Sensor Lingkungan & Navigasi Otonom Secara Real-Time</p>
-
-            <div class="status-bar">
-                <div id="last-update" class="last-update">Update Data: --:--:--</div>
-
-                <!-- Tombol Alarm Notifikasi -->
-                <button id="alarm-toggle" class="pill-btn active" type="button" onclick="toggleAlarmSound()">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-                    </svg>
-                    <span id="alarm-btn-text">Alarm Suara: Aktif</span>
-                </button>
-
-                <button id="sim-toggle" class="pill-btn" type="button" onclick="toggleSimulation()">
-                    Mode Simulasi: Off
-                </button>
-            </div>
-        </header>
-
-        <!-- 2 BAR NOTIFIKASI TERPISAH -->
-        <div class="banners-stack">
-            <!-- BAR 1: MODUL KONEKSI PERANGKAT ESP32 (Mendengarkan /ESP32_Status) -->
-            <div id="esp-banner" class="notif-bar state-checking interactive-tap" data-sfx="card" role="status">
-                <div class="banner-left">
-                    <div id="esp-banner-icon" class="banner-icon">
-                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>
+    <div class="app-layout">
+        <!-- =========================================================
+             SIDEBAR NAVIGASI (BERANDA & DASHBOARD)
+             ========================================================= -->
+        <aside id="app-sidebar" class="sidebar" aria-label="Navigasi Utama">
+            <div>
+                <div class="sidebar-brand">
+                    <div class="sidebar-logo">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
                         </svg>
                     </div>
-                    <div class="banner-text">
-                        <span class="banner-category">Modul 1 • Status Perangkat ESP32</span>
-                        <h4 id="esp-banner-title">Memeriksa Koneksi ESP32...</h4>
-                        <p id="esp-banner-desc">Menunggu sinyal heartbeat dari mikrokontroler ESP32 (interval 5 detik).</p>
+                    <div class="sidebar-brand-text">
+                        <h2>RC Telemetry</h2>
+                        <span>Forest Edition • ESP32</span>
                     </div>
                 </div>
-                <div id="esp-banner-tag" class="banner-right-tag">MENGECEK</div>
+
+                <div class="sidebar-menu-label">Menu Utama</div>
+                <nav class="sidebar-nav">
+                    <button id="nav-beranda" class="nav-btn active interactive-tap" data-sfx="button" type="button" onclick="switchPage('beranda')">
+                        <span class="nav-btn-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                        </span>
+                        <span class="nav-btn-info">
+                            <span>Beranda</span>
+                            <span class="nav-btn-sub">Tujuan &amp; Penjelasan Sensor</span>
+                        </span>
+                    </button>
+
+                    <button id="nav-dashboard" class="nav-btn interactive-tap" data-sfx="button" type="button" onclick="switchPage('dashboard')">
+                        <span class="nav-btn-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            </svg>
+                        </span>
+                        <span class="nav-btn-info">
+                            <span>Dashboard</span>
+                            <span class="nav-btn-sub">Monitoring Sensor &amp; Aktuator</span>
+                        </span>
+                    </button>
+                </nav>
             </div>
 
-            <!-- BAR 2: MODUL PEMBACAAN NILAI SENSOR (DHT22 & MQ-2) -->
-            <div id="sensor-banner" class="notif-bar state-checking interactive-tap" data-sfx="card" role="status">
-                <div class="banner-left">
-                    <div id="sensor-banner-icon" class="banner-icon">
-                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-                        </svg>
-                    </div>
-                    <div class="banner-text">
-                        <span class="banner-category">Modul 2 • Status Pembacaan Sensor</span>
-                        <h4 id="sensor-banner-title">Memeriksa Pembacaan Sensor...</h4>
-                        <p id="sensor-banner-desc">Menunggu hasil pembacaan sensor suhu, kelembapan, dan gas.</p>
-                    </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-status-row">
+                    <span class="sidebar-status-label">ESP32</span>
+                    <span id="sidebar-esp-state" class="sidebar-status-val">Mengecek...</span>
                 </div>
-                <div id="sensor-banner-tag" class="banner-right-tag">MENGECEK</div>
+                <div class="sidebar-status-row">
+                    <span class="sidebar-status-label">Driver Motor</span>
+                    <span id="sidebar-motor-state" class="sidebar-status-val">MENYALA</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             AREA KONTEN UTAMA
+             ========================================================= -->
+        <div class="content-area">
+            <div class="main-wrapper">
+                <header class="header">
+                    <div class="top-meta-bar">
+                        <div class="brand-pill interactive-tap" data-sfx="tap">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                            </svg>
+                            <span>Sistem Telemetri &amp; Navigasi Otonom</span>
+                        </div>
+
+                        <!-- Jam & Tanggal Real-Time -->
+                        <div class="realtime-clock-pill interactive-tap" data-sfx="tap" title="Waktu Sistem Real-Time">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <span id="live-date">-- --- ----</span>
+                            <span class="clock-divider">|</span>
+                            <span id="live-clock">00:00:00</span>
+                        </div>
+                    </div>
+
+                    <h1 id="page-main-title">Beranda Sistem Mobil RC</h1>
+                    <p id="page-main-subtitle">Arsitektur Sensor Lingkungan, Tujuan Sistem, dan Kendali Otonom ESP32</p>
+
+                    <div class="status-bar">
+                        <div id="last-update" class="last-update">Update Data: --:--:--</div>
+
+                        <button id="alarm-toggle" class="pill-btn active" type="button" onclick="toggleAlarmSound()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                            </svg>
+                            <span id="alarm-btn-text">Alarm Suara: Aktif</span>
+                        </button>
+
+                        <button id="sim-toggle" class="pill-btn" type="button" onclick="toggleSimulation()">
+                            Mode Simulasi: Off
+                        </button>
+                    </div>
+                </header>
+
+                <!-- =====================================================
+                     HALAMAN 1: BERANDA (TUJUAN RC CAR & PENJELASAN SENSOR)
+                     ===================================================== -->
+                <div id="view-beranda" class="page-view active">
+                    <section class="hero-box">
+                        <span class="hero-badge">Tujuan Proyek Mobil RC</span>
+                        <h2>Robot Penjelajah Pemantau Lingkungan &amp; Penghindar Rintangan Otonom</h2>
+                        <p class="hero-lead">
+                            Mobil RC berbasis mikrokontroler <strong>ESP32</strong> ini dirancang untuk bergerak secara mandiri memantau kondisi kualitas udara dan suhu di area yang sulit dijangkau atau berpotensi berbahaya, sekaligus mengirimkan data telemetri secara <em>real-time</em> ke antarmuka web dan memberikan peringatan darurat otomatis.
+                        </p>
+
+                        <div class="goals-grid">
+                            <div class="goal-item">
+                                <div class="goal-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                                    </svg>
+                                </div>
+                                <h3>1. Navigasi Otonom Anti-Tabrak</h3>
+                                <p>Menjelajahi ruangan atau lintasan tanpa kendali manual terus-menerus dengan memindai 5 sudut arah (20°–160°) untuk memilih jalur paling lapang saat mendeteksi halangan ≤ 35 cm.</p>
+                            </div>
+
+                            <div class="goal-item">
+                                <div class="goal-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                        <line x1="12" y1="9" x2="12" y2="13"/>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                    </svg>
+                                </div>
+                                <h3>2. Deteksi Dini Bahaya Lingkungan</h3>
+                                <p>Mendeteksi kebocoran gas mudah terbakar, kepekatan asap, kenaikan suhu ekstrem (<em>overheat</em>), serta kelembapan udara berlebih sebelum membahayakan petugas di lapangan.</p>
+                            </div>
+
+                            <div class="goal-item">
+                                <div class="goal-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                                        <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                                        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                                        <line x1="12" y1="20" x2="12.01" y2="20"/>
+                                    </svg>
+                                </div>
+                                <h3>3. Telemetri IoT &amp; Alert WhatsApp</h3>
+                                <p>Menyinkronkan pembacaan sensor ke <strong>Firebase Realtime Database</strong>, mengendalikan driver motor dari jarak jauh, serta mengirim pesan peringatan otomatis ke WhatsApp via Fonnte.</p>
+                            </div>
+                        </div>
+
+                        <button class="cta-dashboard-btn interactive-tap" data-sfx="button" type="button" onclick="switchPage('dashboard')">
+                            <span>Buka Dashboard Monitoring &amp; Aktuator</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </button>
+                    </section>
+
+                    <div class="section-heading">
+                        <h2>Penjelasan Modul Sensor pada Mobil RC</h2>
+                        <span>3 Sensor Utama Terintegrasi ESP32</span>
+                    </div>
+
+                    <section class="sensor-docs-grid">
+                        <!-- Penjelasan Sensor DHT22 -->
+                        <article class="doc-card">
+                            <div>
+                                <div class="doc-card-header">
+                                    <div class="doc-card-title">
+                                        <div class="sensor-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
+                                            </svg>
+                                        </div>
+                                        <h3>Sensor Suhu &amp; Kelembapan (DHT22)</h3>
+                                    </div>
+                                    <span class="doc-pin-badge">GPIO 15</span>
+                                </div>
+                                <p>
+                                    Sensor digital berpresisi tinggi yang berfungsi mengukur suhu udara sekitar dalam satuan derajat Celsius (°C) dan tingkat kelembapan relatif udara (%). Data ini digunakan untuk mendeteksi potensi panas berlebih atau kondisi ruang yang terlalu lembap.
+                                </p>
+                            </div>
+                            <ul class="doc-specs">
+                                <li><strong>Interval Pembacaan:</strong> Setiap 3 detik ke node <code>/Sensor</code></li>
+                                <li><strong>Ambang Bahaya Suhu:</strong> &gt; 40,0°C (memicu buzzer &amp; alert WA)</li>
+                                <li><strong>Ambang Bahaya Kelembapan:</strong> &gt; 80,0%</li>
+                            </ul>
+                        </article>
+
+                        <!-- Penjelasan Sensor MQ-2 -->
+                        <article class="doc-card">
+                            <div>
+                                <div class="doc-card-header">
+                                    <div class="doc-card-title">
+                                        <div class="sensor-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                                                <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                                                <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+                                            </svg>
+                                        </div>
+                                        <h3>Sensor Gas &amp; Asap (MQ-2)</h3>
+                                    </div>
+                                    <span class="doc-pin-badge">GPIO 36 (ADC)</span>
+                                </div>
+                                <p>
+                                    Sensor semikonduktor sensitif yang mendeteksi keberadaan gas mudah terbakar seperti LPG, propana, metana, hidrogen, serta asap kebakaran. Sinyal analog dari sensor dikonversi oleh ADC 12-bit ESP32 menjadi nilai mentah rentang 0–4095.
+                                </p>
+                            </div>
+                            <ul class="doc-specs">
+                                <li><strong>Interval Upload:</strong> Setiap 2 detik ke node <code>/Sensor/Gas</code></li>
+                                <li><strong>Resolusi Pembacaan:</strong> 0 – 4095 Raw ADC</li>
+                                <li><strong>Ambang Bahaya Gas:</strong> &gt; 2000 ADC</li>
+                            </ul>
+                        </article>
+
+                        <!-- Penjelasan Sensor HC-SR04 -->
+                        <article class="doc-card">
+                            <div>
+                                <div class="doc-card-header">
+                                    <div class="doc-card-title">
+                                        <div class="sensor-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
+                                        </div>
+                                        <h3>Sensor Jarak Ultrasonik (HC-SR04)</h3>
+                                    </div>
+                                    <span class="doc-pin-badge">TRIG 5 • ECHO 18</span>
+                                </div>
+                                <p>
+                                    Mengukur jarak objek di depan dan sisi samping mobil dengan memancarkan gelombang ultrasonik 40 kHz dan menghitung waktu pantulannya. Dipasang di atas servo SG90/MG90S agar dapat menoleh ke 5 sudut untuk mencari rute belok teraman.
+                                </p>
+                            </div>
+                            <ul class="doc-specs">
+                                <li><strong>Polling Navigasi:</strong> Setiap 100 ms (respons anti-tabrak cepat)</li>
+                                <li><strong>Batas Menghindar:</strong> ≤ 35 cm (mundur → scan 20°–160° → belok)</li>
+                                <li><strong>Pengawas Samping:</strong> Potong putaran jika sisi samping ≤ 10 cm</li>
+                            </ul>
+                        </article>
+                    </section>
+                </div>
+
+                <!-- =====================================================
+                     HALAMAN 2: DASHBOARD (MONITORING SENSOR & AKTUATOR)
+                     ===================================================== -->
+                <div id="view-dashboard" class="page-view">
+                    <!-- 2 BAR NOTIFIKASI TERPISAH -->
+                    <div class="banners-stack">
+                        <!-- BAR 1: MODUL KONEKSI PERANGKAT ESP32 -->
+                        <div id="esp-banner" class="notif-bar state-checking interactive-tap" data-sfx="card" role="status">
+                            <div class="banner-left">
+                                <div id="esp-banner-icon" class="banner-icon">
+                                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>
+                                    </svg>
+                                </div>
+                                <div class="banner-text">
+                                    <span class="banner-category">Modul 1 • Status Perangkat ESP32</span>
+                                    <h4 id="esp-banner-title">Memeriksa Koneksi ESP32...</h4>
+                                    <p id="esp-banner-desc">Menunggu sinyal heartbeat dari mikrokontroler ESP32 (interval 5 detik).</p>
+                                </div>
+                            </div>
+                            <div id="esp-banner-tag" class="banner-right-tag">MENGECEK</div>
+                        </div>
+
+                        <!-- BAR 2: MODUL PEMBACAAN NILAI SENSOR -->
+                        <div id="sensor-banner" class="notif-bar state-checking interactive-tap" data-sfx="card" role="status">
+                            <div class="banner-left">
+                                <div id="sensor-banner-icon" class="banner-icon">
+                                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                    </svg>
+                                </div>
+                                <div class="banner-text">
+                                    <span class="banner-category">Modul 2 • Status Pembacaan Sensor</span>
+                                    <h4 id="sensor-banner-title">Memeriksa Pembacaan Sensor...</h4>
+                                    <p id="sensor-banner-desc">Menunggu hasil pembacaan sensor suhu, kelembapan, dan gas.</p>
+                                </div>
+                            </div>
+                            <div id="sensor-banner-tag" class="banner-right-tag">MENGECEK</div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 1: MONITORING SENSOR -->
+                    <div class="section-heading">
+                        <h2>Monitoring Sensor Real-Time</h2>
+                        <span>Firebase Path: /Sensor</span>
+                    </div>
+
+                    <main id="sensor-grid" class="grid-container">
+                        <!-- 1. Sensor Suhu (DHT22) -->
+                        <section id="card-temp" class="card interactive-tap" data-sfx="card">
+                            <svg class="card-leaf-watermark" viewBox="0 0 24 24" fill="#1b4332">
+                                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+                            </svg>
+                            <div class="card-top">
+                                <div class="card-title-group">
+                                    <div class="sensor-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Suhu Lingkungan</h3>
+                                </div>
+                                <span class="sensor-chip">DHT22</span>
+                            </div>
+
+                            <div class="gauge-wrapper">
+                                <svg viewBox="0 0 36 36" class="circular-chart">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle color-temp" id="circle-temp" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="18.3" class="percentage" id="val-temp">--</text>
+                                    <text x="18" y="23.8" class="sensor-label">°CELSIUS</text>
+                                </svg>
+                            </div>
+
+                            <div class="scale-range">Ambang Bahaya: &gt; 40°C</div>
+                            <div id="status-temp" class="status-badge status-offline">Tidak Terbaca</div>
+                        </section>
+
+                        <!-- 2. Sensor Kelembapan (DHT22) -->
+                        <section id="card-hum" class="card interactive-tap" data-sfx="card">
+                            <svg class="card-leaf-watermark" viewBox="0 0 24 24" fill="#1b4332">
+                                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+                            </svg>
+                            <div class="card-top">
+                                <div class="card-title-group">
+                                    <div class="sensor-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Kelembapan Udara</h3>
+                                </div>
+                                <span class="sensor-chip">DHT22</span>
+                            </div>
+
+                            <div class="gauge-wrapper">
+                                <svg viewBox="0 0 36 36" class="circular-chart">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle color-hum" id="circle-hum" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="18.3" class="percentage" id="val-hum">--</text>
+                                    <text x="18" y="23.8" class="sensor-label">PERSEN (%)</text>
+                                </svg>
+                            </div>
+
+                            <div class="scale-range">Ambang Bahaya: &gt; 80%</div>
+                            <div id="status-hum" class="status-badge status-offline">Tidak Terbaca</div>
+                        </section>
+
+                        <!-- 3. Sensor Gas (MQ-2) -->
+                        <section id="card-gas" class="card interactive-tap" data-sfx="card">
+                            <svg class="card-leaf-watermark" viewBox="0 0 24 24" fill="#1b4332">
+                                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+                            </svg>
+                            <div class="card-top">
+                                <div class="card-title-group">
+                                    <div class="sensor-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                                            <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                                            <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Kadar Gas / Asap</h3>
+                                </div>
+                                <span class="sensor-chip">MQ-2</span>
+                            </div>
+
+                            <div class="gauge-wrapper">
+                                <svg viewBox="0 0 36 36" class="circular-chart">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle color-gas" id="circle-gas" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="18.3" class="percentage" id="val-gas">--</text>
+                                    <text x="18" y="23.8" class="sensor-label">RAW ADC</text>
+                                </svg>
+                            </div>
+
+                            <div class="scale-range">Ambang Bahaya: &gt; 2000 ADC</div>
+                            <div id="status-gas" class="status-badge status-offline">Tidak Terbaca</div>
+                        </section>
+
+                        <!-- 4. Sensor Jarak (HC-SR04) -->
+                        <section id="card-dist" class="card interactive-tap" data-sfx="card">
+                            <svg class="card-leaf-watermark" viewBox="0 0 24 24" fill="#1b4332">
+                                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+                            </svg>
+                            <div class="card-top">
+                                <div class="card-title-group">
+                                    <div class="sensor-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Jarak Rintangan</h3>
+                                </div>
+                                <span class="sensor-chip">HC-SR04</span>
+                            </div>
+
+                            <div class="gauge-wrapper">
+                                <svg viewBox="0 0 36 36" class="circular-chart">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle color-dist" id="circle-dist" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="18.3" class="percentage" id="val-dist">--</text>
+                                    <text x="18" y="23.8" class="sensor-label">CENTIMETER</text>
+                                </svg>
+                            </div>
+
+                            <div class="scale-range">Batas Menghindar: ≤ 35 cm</div>
+                            <div id="status-dist" class="status-badge status-offline">Tidak Terbaca</div>
+                        </section>
+                    </main>
+
+                    <!-- BAGIAN 2: MONITORING & KONTROL AKTUATOR -->
+                    <div class="section-heading">
+                        <h2>Monitoring &amp; Kontrol Aktuator</h2>
+                        <span>Driver L298N • Servo Radar • Buzzer Alarm</span>
+                    </div>
+
+                    <section class="motor-panel" aria-labelledby="motor-panel-title">
+                        <div class="motor-panel-heading">
+                            <div>
+                                <h2 id="motor-panel-title">Kendali Driver Motor &amp; Status Aktuator</h2>
+                                <p>Nyalakan atau matikan driver motor gearbox dari jarak jauh serta pantau status kerja seluruh aktuator.</p>
+                            </div>
+                            <span id="motor-connection" class="motor-connection">MENYIAPKAN KONTROL</span>
+                        </div>
+
+                        <!-- Saklar Utama Driver Motor -->
+                        <div class="motor-control-card">
+                            <div class="motor-toggle-row">
+                                <div>
+                                    <div class="motor-toggle-label">Driver Motor Gearbox (L298N)</div>
+                                    <p class="motor-toggle-sub">ON = robot jalan otomatis &amp; menghindari halangan sendiri (≤ 35 cm). OFF = motor dikunci diam.</p>
+                                    <span id="motor-status-pill" class="motor-status-pill on">● MENYALA</span>
+                                </div>
+                                <label class="motor-switch">
+                                    <input type="checkbox" id="motor-toggle" checked>
+                                    <span class="motor-switch-track"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Status Real-Time 3 Aktuator Robot -->
+                        <div class="actuator-grid">
+                            <div class="actuator-card">
+                                <div class="actuator-card-top">
+                                    <span class="actuator-name">Motor DC Kiri &amp; Kanan</span>
+                                    <span class="actuator-pin">ENA 32 • ENB 33</span>
+                                </div>
+                                <div id="act-motor-state" class="actuator-state">AKTIF • Duty-Cycle 100%</div>
+                                <div id="act-motor-desc" class="actuator-desc">Mode jelajah otomatis tanpa PWM/LEDC agar timer servo tetap bebas.</div>
+                            </div>
+
+                            <div class="actuator-card">
+                                <div class="actuator-card-top">
+                                    <span class="actuator-name">Servo Radar Ultrasonik</span>
+                                    <span class="actuator-pin">GPIO 4 (50 Hz)</span>
+                                </div>
+                                <div id="act-servo-state" class="actuator-state">SIAGA • Posisi Lurus (90°)</div>
+                                <div id="act-servo-desc" class="actuator-desc">Diam di 90° saat maju; memindai 5 sudut (20°–160°) saat rintangan ≤ 35 cm.</div>
+                            </div>
+
+                            <div class="actuator-card">
+                                <div class="actuator-card-top">
+                                    <span class="actuator-name">Buzzer &amp; Alert WhatsApp</span>
+                                    <span class="actuator-pin">GPIO 21 • Fonnte</span>
+                                </div>
+                                <div id="act-buzzer-state" class="actuator-state">STANDBY • Kondisi Aman</div>
+                                <div id="act-buzzer-desc" class="actuator-desc">Otomatis berbunyi &amp; kirim pesan WA jika suhu, gas, atau kelembapan berlebih.</div>
+                            </div>
+                        </div>
+
+                        <div class="motor-actions">
+                            <span id="motor-command-status" class="motor-command-status" role="status">Menghubungkan stream kontrol motor...</span>
+                            <span id="motor-esp-ack" class="motor-esp-ack">Konfirmasi ESP32: Menunggu /MotorStatus</span>
+                        </div>
+                        <p class="motor-note">Saat ON, motor berjalan dengan software duty-cycle 100% dan otomatis mundur-belok sendiri lewat ultrasonik ketika mendeteksi rintangan ≤ 35 cm. Saat OFF, kedua motor berhenti total sampai dinyalakan kembali di panel ini.</p>
+                    </section>
+                </div>
             </div>
         </div>
-
-        <main id="sensor-grid" class="grid-container">
-            <!-- 1. Sensor Suhu (DHT22) -->
-            <section id="card-temp" class="card interactive-tap" data-sfx="card">
-                <svg class="card-leaf-watermark" viewBox="0 0 24 24" fill="#1b4332">
-                    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
-                </svg>
-                <div class="card-top">
-                    <div class="card-title-group">
-                        <div class="sensor-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
-                            </svg>
-                        </div>
-                        <h3>Suhu Lingkungan</h3>
-                    </div>
-                    <span class="sensor-chip">DHT22</span>
-                </div>
-
-                <div class="gauge-wrapper">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle color-temp" id="circle-temp" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <text x="18" y="18.3" class="percentage" id="val-temp">--</text>
-                        <text x="18" y="23.8" class="sensor-label">°CELSIUS</text>
-                    </svg>
-                </div>
-
-                <div class="scale-range">Ambang Bahaya: > 40°C</div>
-                <div id="status-temp" class="status-badge status-offline">Tidak Terbaca</div>
-            </section>
-
-            <!-- 2. Sensor Kelembapan (DHT22) -->
-            <section id="card-hum" class="card interactive-tap" data-sfx="card">
-                <svg class="card-leaf-watermark" viewBox="0 0 24 24" fill="#1b4332">
-                    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
-                </svg>
-                <div class="card-top">
-                    <div class="card-title-group">
-                        <div class="sensor-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-                            </svg>
-                        </div>
-                        <h3>Kelembapan Udara</h3>
-                    </div>
-                    <span class="sensor-chip">DHT22</span>
-                </div>
-
-                <div class="gauge-wrapper">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle color-hum" id="circle-hum" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <text x="18" y="18.3" class="percentage" id="val-hum">--</text>
-                        <text x="18" y="23.8" class="sensor-label">PERSEN (%)</text>
-                    </svg>
-                </div>
-
-                <div class="scale-range">Ambang Bahaya: > 80%</div>
-                <div id="status-hum" class="status-badge status-offline">Tidak Terbaca</div>
-            </section>
-
-            <!-- 3. Sensor Gas (MQ-2) -->
-            <section id="card-gas" class="card interactive-tap" data-sfx="card">
-                <svg class="card-leaf-watermark" viewBox="0 0 24 24" fill="#1b4332">
-                    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
-                </svg>
-                <div class="card-top">
-                    <div class="card-title-group">
-                        <div class="sensor-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
-                                <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
-                                <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
-                            </svg>
-                        </div>
-                        <h3>Kadar Gas / Asap</h3>
-                    </div>
-                    <span class="sensor-chip">MQ-2</span>
-                </div>
-
-                <div class="gauge-wrapper">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle color-gas" id="circle-gas" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <text x="18" y="18.3" class="percentage" id="val-gas">--</text>
-                        <text x="18" y="23.8" class="sensor-label">RAW ADC</text>
-                    </svg>
-                </div>
-
-                <div class="scale-range">Ambang Bahaya: > 2000 ADC</div>
-                <div id="status-gas" class="status-badge status-offline">Tidak Terbaca</div>
-            </section>
-
-            <!-- 4. Sensor Jarak (HC-SR04) - Navigasi Penghindar Rintangan -->
-            <section id="card-dist" class="card interactive-tap" data-sfx="card">
-                <svg class="card-leaf-watermark" viewBox="0 0 24 24" fill="#1b4332">
-                    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
-                </svg>
-                <div class="card-top">
-                    <div class="card-title-group">
-                        <div class="sensor-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                        </div>
-                        <h3>Jarak Rintangan</h3>
-                    </div>
-                    <span class="sensor-chip">HC-SR04</span>
-                </div>
-
-                <div class="gauge-wrapper">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle color-dist" id="circle-dist" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <text x="18" y="18.3" class="percentage" id="val-dist">--</text>
-                        <text x="18" y="23.8" class="sensor-label">CENTIMETER</text>
-                    </svg>
-                </div>
-
-                <div class="scale-range">Batas Menghindar: ≤ 35 cm</div>
-                <div id="status-dist" class="status-badge status-offline">Tidak Terbaca</div>
-            </section>
-        </main>
-
-        <!-- PANEL ON/OFF DRIVER MOTOR GEARBOX -->
-        <section class="motor-panel" aria-labelledby="motor-panel-title">
-            <div class="motor-panel-heading">
-                <div>
-                    <h2 id="motor-panel-title">Saklar Driver Motor</h2>
-                    <p>Nyalakan atau matikan driver motor gearbox dari jarak jauh (sinkron real-time).</p>
-                </div>
-                <span id="motor-connection" class="motor-connection">MENYIAPKAN KONTROL</span>
-            </div>
-            <div class="motor-control-card">
-                <div class="motor-toggle-row">
-                    <div>
-                        <div class="motor-toggle-label">Driver Motor Gearbox</div>
-                        <p class="motor-toggle-sub">ON = robot jalan otomatis &amp; menghindari halangan sendiri (≤ 35 cm). OFF = motor dikunci diam.</p>
-                        <span id="motor-status-pill" class="motor-status-pill on">● MENYALA</span>
-                    </div>
-                    <label class="motor-switch">
-                        <input type="checkbox" id="motor-toggle" checked>
-                        <span class="motor-switch-track"></span>
-                    </label>
-                </div>
-            </div>
-            <div class="motor-actions">
-                <span id="motor-command-status" class="motor-command-status" role="status">Menghubungkan stream kontrol motor...</span>
-                <span id="motor-esp-ack" class="motor-esp-ack">Konfirmasi ESP32: Menunggu /MotorStatus</span>
-            </div>
-            <p class="motor-note">Saat ON, motor berjalan dengan software duty-cycle 100% (tanpa PWM/LEDC agar timer servo MG90S tetap bebas) dan otomatis memindai 5 sudut (20°–160°) ketika mendeteksi rintangan ≤ 35 cm.</p>
-        </section>
     </div>
 
     <script>
+        // ==========================================
+        // NAVIGASI SIDEBAR (BERANDA & DASHBOARD)
+        // ==========================================
+        function switchPage(pageName) {
+            const viewBeranda = document.getElementById('view-beranda');
+            const viewDashboard = document.getElementById('view-dashboard');
+            const navBeranda = document.getElementById('nav-beranda');
+            const navDashboard = document.getElementById('nav-dashboard');
+            const mainTitle = document.getElementById('page-main-title');
+            const mainSubtitle = document.getElementById('page-main-subtitle');
+
+            if (pageName === 'dashboard') {
+                viewBeranda.classList.remove('active');
+                viewDashboard.classList.add('active');
+                navBeranda.classList.remove('active');
+                navDashboard.classList.add('active');
+                mainTitle.textContent = 'Dashboard Monitoring RC Car';
+                mainSubtitle.textContent = 'Pemantauan Sensor Lingkungan & Kendali Aktuator Secara Real-Time';
+            } else {
+                viewDashboard.classList.remove('active');
+                viewBeranda.classList.add('active');
+                navDashboard.classList.remove('active');
+                navBeranda.classList.add('active');
+                mainTitle.textContent = 'Beranda Sistem Mobil RC';
+                mainSubtitle.textContent = 'Arsitektur Sensor Lingkungan, Tujuan Sistem, dan Kendali Otonom ESP32';
+            }
+
+            closeMobileSidebar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileSidebar() {
+            document.getElementById('app-sidebar').classList.toggle('open');
+            document.getElementById('sidebar-overlay').classList.toggle('open');
+        }
+
+        function closeMobileSidebar() {
+            document.getElementById('app-sidebar').classList.remove('open');
+            document.getElementById('sidebar-overlay').classList.remove('open');
+        }
+
         // ==========================================
         // KONFIGURASI UMUM & AMBANG BATAS (DISESUAIKAN DENGAN ARDUINO IDE)
         // ==========================================
@@ -1504,7 +2272,6 @@
         const MOTOR_PATH = "/Motor.json";
         const MOTOR_STATUS_PATH = "/MotorStatus.json";
 
-        // Threshold identik dengan konstanta di sketch ESP32 Arduino IDE
         const SUHU_THRESHOLD_VAL = 40.0;   // const float SUHU_THRESHOLD = 40.0;
         const HUMIDITY_HIGH_VAL = 80.0;    // const float HUMIDITY_THRESHOLD = 80.0;
         const GAS_THRESHOLD_VAL = 2000;    // const int GAS_THRESHOLD = 2000;
@@ -1535,7 +2302,6 @@
         updateRealtimeClock();
         setInterval(updateRealtimeClock, 1000);
 
-        // Hemat CPU: hentikan animasi dekoratif hutan saat tab browser tidak dilihat
         function toggleDecorAnimations(shouldRun) {
             const state = shouldRun ? 'running' : 'paused';
             document.querySelectorAll(
@@ -1635,7 +2401,7 @@
         }
 
         document.addEventListener('pointerdown', (e) => {
-            const btn = e.target.closest('.pill-btn');
+            const btn = e.target.closest('.pill-btn, .nav-btn, .cta-dashboard-btn');
             if (btn) {
                 playPressSfx('button');
                 spawnRipple(btn, e.clientX, e.clientY);
@@ -1774,12 +2540,11 @@
         }
 
         // =========================================================================
-        // MODUL A (TERPISAH): KONTROLER KONEKSI PERANGKAT ESP32
-        // Disesuaikan dengan HEARTBEAT_INTERVAL = 5000ms pada firmware ESP32
+        // MODUL A: KONTROLER KONEKSI PERANGKAT ESP32
         // =========================================================================
         const EspConnectionController = (() => {
             const INITIAL_CHECK_MS = 6500;
-            const OFFLINE_TIMEOUT_MS = 12000; // Heartbeat dikirim ESP32 tiap 5000ms
+            const OFFLINE_TIMEOUT_MS = 12000;
 
             let isConnected = null;
             let initialHeartbeat = undefined;
@@ -1790,6 +2555,7 @@
             const title = document.getElementById('esp-banner-title');
             const desc = document.getElementById('esp-banner-desc');
             const tag = document.getElementById('esp-banner-tag');
+            const sidebarEspState = document.getElementById('sidebar-esp-state');
 
             function setState(connected) {
                 const changed = isConnected !== connected;
@@ -1806,6 +2572,10 @@
                         ? "Mode simulasi aktif — perangkat ESP32 virtual terhubung ke dashboard."
                         : "Perangkat ESP32 aktif mengirim heartbeat tiap 5 detik ke Firebase.";
                     tag.textContent = "ESP32: TERHUBUNG";
+                    if (sidebarEspState) {
+                        sidebarEspState.textContent = "Terhubung";
+                        sidebarEspState.style.color = "#15803d";
+                    }
 
                     if (changed) {
                         playAlarmSound('connected');
@@ -1825,6 +2595,10 @@
                     title.textContent = "ESP32 Tidak Terhubung / Mati";
                     desc.textContent = "Perangkat ESP32 terputus, belum dicolokkan, atau daya dalam keadaan mati.";
                     tag.textContent = "ESP32: TERPUTUS";
+                    if (sidebarEspState) {
+                        sidebarEspState.textContent = "Terputus";
+                        sidebarEspState.style.color = "#b91c1c";
+                    }
 
                     if (changed) {
                         playAlarmSound('disconnected');
@@ -1908,11 +2682,11 @@
         })();
 
         // =========================================================================
-        // MODUL B (TERPISAH): KONTROLER PEMBACAAN NILAI SENSOR
+        // MODUL B: KONTROLER PEMBACAAN NILAI SENSOR & STATUS AKTUATOR
         // =========================================================================
         const SensorMonitorController = (() => {
             const INITIAL_CHECK_MS = 6000;
-            const SENSOR_STALE_MS = 9000; // DHT22 = 3000ms, MQ-2 & HC-SR04 = 2000ms
+            const SENSOR_STALE_MS = 9000;
 
             let readings = { Suhu: null, Kelembapan: null, Gas: null, Jarak: null };
             let initialSnapshot = undefined;
@@ -1927,7 +2701,10 @@
             const grid = document.getElementById('sensor-grid');
             const lastUpdateText = document.getElementById('last-update');
 
-            // ESP32 mengirim -999 jika DHT22 NaN atau ultrasonik timeout (>5m)
+            // Elemen status aktuator real-time
+            const actServoState = document.getElementById('act-servo-state');
+            const actBuzzerState = document.getElementById('act-buzzer-state');
+
             function isValidReading(val) {
                 if (val === null || val === undefined || val === "") return false;
                 const num = Number(val);
@@ -2016,6 +2793,15 @@
                 setSingleCardOffline('gas', 'status-gas');
                 setSingleCardOffline('dist', 'status-dist');
 
+                if (actServoState) {
+                    actServoState.textContent = 'STANDBY • Posisi Lurus (90°)';
+                    actServoState.className = 'actuator-state';
+                }
+                if (actBuzzerState) {
+                    actBuzzerState.textContent = 'STANDBY • Menunggu Data';
+                    actBuzzerState.className = 'actuator-state';
+                }
+
                 renderBanner(
                     'red',
                     'Sensor Tidak Terbaca',
@@ -2054,7 +2840,7 @@
 
                 const detections = [];
 
-                // 1. Suhu (DHT22) -> SUHU_THRESHOLD = 40.0
+                // 1. Suhu (DHT22)
                 if (isValidReading(readings.Suhu)) {
                     const suhu = Number(readings.Suhu);
                     const overheat = suhu > SUHU_THRESHOLD_VAL;
@@ -2065,7 +2851,7 @@
                     if (overheat) detections.push(`Suhu Tinggi (${suhu}°C)`);
                 }
 
-                // 2. Kelembapan (DHT22) -> HUMIDITY_THRESHOLD = 80.0
+                // 2. Kelembapan (DHT22)
                 if (isValidReading(readings.Kelembapan)) {
                     const hum = Number(readings.Kelembapan);
                     const humDanger = hum > HUMIDITY_HIGH_VAL;
@@ -2084,7 +2870,7 @@
                     }
                 }
 
-                // 3. Gas / Asap (MQ-2) -> GAS_THRESHOLD = 2000
+                // 3. Gas / Asap (MQ-2)
                 if (isValidReading(readings.Gas)) {
                     const gas = Number(readings.Gas);
                     const gasDanger = gas > GAS_THRESHOLD_VAL;
@@ -2095,7 +2881,7 @@
                     if (gasDanger) detections.push(`Gas/Asap Terdeteksi (${gas} ADC)`);
                 }
 
-                // 4. Jarak Rintangan (HC-SR04) -> OBSTACLE_THRESHOLD_CM = 35, -999 = >5m (aman)
+                // 4. Jarak Rintangan (HC-SR04) & Sinkronisasi Status Servo
                 if (readings.Jarak === null || readings.Jarak === undefined || readings.Jarak === "") {
                     setSingleCardOffline('dist', 'status-dist');
                 } else if (Number(readings.Jarak) === -999) {
@@ -2103,6 +2889,10 @@
                     const badge = document.getElementById('status-dist');
                     badge.textContent = "Aman (>5m)";
                     badge.className = "status-badge";
+                    if (actServoState) {
+                        actServoState.textContent = 'LURUS DEPAN • Sudut 90°';
+                        actServoState.className = 'actuator-state';
+                    }
                 } else if (isValidReading(readings.Jarak)) {
                     const jarak = Number(readings.Jarak);
                     const distDanger = (jarak > 0 && jarak <= OBSTACLE_THRESHOLD_CM);
@@ -2110,8 +2900,29 @@
                     const badge = document.getElementById('status-dist');
                     badge.textContent = distDanger ? `Menghindar! (≤${OBSTACLE_THRESHOLD_CM}cm)` : "Jalan Aman";
                     badge.className = distDanger ? "status-badge status-danger" : "status-badge";
+
+                    if (actServoState) {
+                        if (distDanger) {
+                            actServoState.textContent = 'SCAN / BELOK • Sudut 20°–160°';
+                            actServoState.className = 'actuator-state warn';
+                        } else {
+                            actServoState.textContent = 'LURUS DEPAN • Sudut 90°';
+                            actServoState.className = 'actuator-state';
+                        }
+                    }
                 } else {
                     setSingleCardOffline('dist', 'status-dist');
+                }
+
+                // Sinkronisasi Status Buzzer & Alert WA
+                if (actBuzzerState) {
+                    if (detections.length > 0) {
+                        actBuzzerState.textContent = 'ALARM AKTIF • Buzzer & WA';
+                        actBuzzerState.className = 'actuator-state danger';
+                    } else {
+                        actBuzzerState.textContent = 'STANDBY • Kondisi Aman';
+                        actBuzzerState.className = 'actuator-state';
+                    }
                 }
 
                 if (missing.length > 0) {
@@ -2235,13 +3046,22 @@
             const motorCommandStatus = document.getElementById('motor-command-status');
             const motorStatusPill = document.getElementById('motor-status-pill');
             const motorEspAck = document.getElementById('motor-esp-ack');
+            const sidebarMotorState = document.getElementById('sidebar-motor-state');
+            const actMotorState = document.getElementById('act-motor-state');
 
-            // Default firmware ESP32: bool motorStopLatch = false (motor aktif saat boot)
             let motorStop = false;
 
             function renderMotorPill(isOn) {
                 motorStatusPill.textContent = isOn ? '● MENYALA' : '● MATI';
                 motorStatusPill.className = 'motor-status-pill ' + (isOn ? 'on' : 'off');
+                if (sidebarMotorState) {
+                    sidebarMotorState.textContent = isOn ? 'MENYALA' : 'MATI';
+                    sidebarMotorState.style.color = isOn ? '#15803d' : '#b91c1c';
+                }
+                if (actMotorState) {
+                    actMotorState.textContent = isOn ? 'AKTIF • Duty-Cycle 100%' : 'TERKUNCI MATI • Stop Latch';
+                    actMotorState.className = isOn ? 'actuator-state' : 'actuator-state danger';
+                }
             }
 
             function setMotorState(connected, msg) {
@@ -2279,7 +3099,6 @@
                 }
             }
 
-            // Stream /Motor.json agar saklar selalu sinkron antar tab/perangkat
             const motorStream = new EventSource(`${FIREBASE_URL}${MOTOR_PATH}?auth=${FIREBASE_AUTH}`);
             const onMotorPacket = (event) => {
                 if (!event.data) return;
@@ -2303,7 +3122,6 @@
             motorStream.addEventListener('patch', onMotorPacket);
             motorStream.onerror = () => setMotorState(false, 'STREAM TERPUTUS');
 
-            // Stream /MotorStatus.json untuk membaca konfirmasi balik dari ESP32
             const motorAckStream = new EventSource(`${FIREBASE_URL}${MOTOR_STATUS_PATH}?auth=${FIREBASE_AUTH}`);
             const onMotorAckPacket = (event) => {
                 if (!event.data) return;
